@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chynaleen C. Noquera — Portfolio</title>
-<meta name="description" content="Portfolio of Chynaleen C. Noquera: web, mobile, desktop and Roblox game projects.">
+<meta name="description" content="Portfolio of Chynaleen C. Noquera: web, mobile and Roblox game projects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -86,6 +86,10 @@ section{padding:72px 0}
 .card .chips{margin-top:auto;padding-top:6px}
 .feature-art{border-radius:14px;overflow:hidden;background:#0e0c13;aspect-ratio:5/3}
 .feature-art img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:640px){.gallery{grid-template-columns:repeat(2,1fr)}}
+.gallery img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block;transition:transform .2s}
+.gallery a:hover img{transform:scale(1.03)}
 .hidden{display:none!important}
 
 /* contact */
@@ -115,15 +119,15 @@ footer{padding:40px 0;color:var(--muted);font-size:.85rem;text-align:center}
   <div class="wrap">
     <span class="tag">IT Student · Developer · Game Creator</span>
     <h1>Hi, I'm <em>Chynaleen C. Noquera</em>.<br>I build apps and games.</h1>
-    <p>I make web systems, mobile apps, desktop software and Roblox games. That includes a pharmacy capstone with OCR and QR, a custom-print online store, and Roblox games with their own 3D assets and UI.</p>
+    <p>I make web systems, mobile apps and Roblox games. That includes a pharmacy capstone with OCR and QR, a custom-print online store, a baby health app, and Step A Grass, a Roblox game with its own 3D assets and UI.</p>
     <div class="cta">
       <a class="btn primary" href="#projects">See my projects</a>
       <a class="btn" href="https://github.com/chinichii" target="_blank" rel="noopener">GitHub</a>
     </div>
     <div class="stats">
-      <div><b>12+</b><span>projects built</span></div>
-      <div><b>4</b><span>Roblox games</span></div>
-      <div><b>7</b><span>languages used</span></div>
+      <div><b>6</b><span>featured projects</span></div>
+      <div><b>1</b><span>Roblox game live</span></div>
+      <div><b>6</b><span>languages used</span></div>
       <div><b>60+</b><span>3D models made in Blender</span></div>
     </div>
   </div>
@@ -137,8 +141,7 @@ footer{padding:40px 0;color:var(--muted);font-size:.85rem;text-align:center}
     </div>
     <div class="skills">
       <div class="skill"><h3>Web</h3><div class="chips"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS</span><span class="chip">Laravel</span><span class="chip">PHP</span><span class="chip">Vite</span></div></div>
-      <div class="skill"><h3>Mobile</h3><div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">REST APIs</span></div></div>
-      <div class="skill"><h3>Desktop</h3><div class="chips"><span class="chip">C#</span><span class="chip">VB.NET</span><span class="chip">WinForms</span><span class="chip">SQL Server</span></div></div>
+      <div class="skill"><h3>Mobile</h3><div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Android</span><span class="chip">REST APIs</span></div></div>
       <div class="skill"><h3>Games &amp; 3D</h3><div class="chips"><span class="chip">Roblox Studio</span><span class="chip">Luau</span><span class="chip">Rojo</span><span class="chip">Blender</span><span class="chip">Python (bpy)</span></div></div>
       <div class="skill"><h3>Data &amp; Tools</h3><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Prisma</span><span class="chip">Git</span><span class="chip">Postman</span></div></div>
     </div>
@@ -153,11 +156,35 @@ footer{padding:40px 0;color:var(--muted);font-size:.85rem;text-align:center}
         <button data-f="all" aria-pressed="true">All</button>
         <button data-f="web" aria-pressed="false">Web &amp; Mobile</button>
         <button data-f="game" aria-pressed="false">Games &amp; 3D</button>
-        <button data-f="desktop" aria-pressed="false">Desktop</button>
       </div>
     </div>
 
     <div class="grid">
+
+      <article class="card feature" data-k="game">
+        <div>
+          <span class="kind">Roblox · Simulator</span>
+          <h3>Step A Grass</h3>
+          <p>A creature-collecting game: walk through tall grass to find wild pets, battle guardian bosses, and survive rotating weather events.</p>
+          <ul>
+            <li>Dozens of pets, all modeled with my own Blender generator scripts</li>
+            <li>Server-driven random weather (Night, Blizzard, Cotton Candy, Toxic Rain, Voidstorm), each with its own pets</li>
+            <li>Guardian boss fights like the Crystalheart Colossus and Verdantus</li>
+            <li>Stomp Pass, store, trading, quests, daily rewards, rebirths and data saving</li>
+            <li>Custom square-stud UI kit and hand-drawn game icons</li>
+          </ul>
+          <div class="chips"><span class="chip">Luau</span><span class="chip">Roblox Studio</span><span class="chip">Blender</span><span class="chip">DataStores</span><span class="chip">UI Design</span></div>
+        </div>
+        <div class="feature-art"><img src="assets/sag/colossus.webp" alt="Step A Grass: Crystalheart Colossus boss arena with glowing pink and blue grass" loading="lazy"></div>
+        <div class="gallery">
+          <a href="assets/sag/wild-pet.webp" target="_blank"><img src="assets/sag/wild-pet.webp" alt="A wild pet appears in the tall grass" loading="lazy"></a>
+          <a href="assets/sag/blizzard.webp" target="_blank"><img src="assets/sag/blizzard.webp" alt="Blizzard weather event banner" loading="lazy"></a>
+          <a href="assets/sag/cotton-candy.webp" target="_blank"><img src="assets/sag/cotton-candy.webp" alt="Cotton Candy Shower weather event" loading="lazy"></a>
+          <a href="assets/sag/stomp-pass.webp" target="_blank"><img src="assets/sag/stomp-pass.webp" alt="Stomp Pass reward track" loading="lazy"></a>
+          <a href="assets/sag/store.webp" target="_blank"><img src="assets/sag/store.webp" alt="In-game store with boosts" loading="lazy"></a>
+          <a href="assets/skill-icons.webp" target="_blank"><img src="assets/skill-icons.webp" alt="Hand-drawn skill and element icons" loading="lazy"></a>
+        </div>
+      </article>
 
       <article class="card" data-k="web">
         <span class="kind">Capstone · Web + Mobile</span>
@@ -186,74 +213,24 @@ footer{padding:40px 0;color:var(--muted);font-size:.85rem;text-align:center}
         <div class="chips"><span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Tailwind v4</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">Auth.js</span></div>
       </article>
 
-      <article class="card feature" data-k="game">
-        <div>
-          <span class="kind">Roblox · Simulator</span>
-          <h3>Creature Sim</h3>
-          <p>A creature-collecting game with four biomes, guardian boss battles, rotating weather events and player bases.</p>
-          <ul>
-            <li>Dozens of pets, all modeled with my own Blender generator scripts</li>
-            <li>Server-driven random weather (Night, Blizzard, Toxic Rain, Voidstorm), each with its own pets</li>
-            <li>Data saving, quests, daily rewards, rebirths and a custom UI kit</li>
-            <li>Game icons and UI made in a hand-drawn style</li>
-          </ul>
-          <div class="chips"><span class="chip">Luau</span><span class="chip">Roblox Studio</span><span class="chip">Blender</span><span class="chip">DataStores</span><span class="chip">UI Design</span></div>
-        </div>
-        <div class="feature-art"><img src="assets/skill-icons.webp" alt="Grid of game skill and element icons: leaf, water, fire, lightning, shadow and ice themes" loading="lazy"></div>
-      </article>
-
-      <article class="card" data-k="game">
-        <span class="kind">Roblox · Survival Horror</span>
-        <h3>Survive 100 Days: Floor 67</h3>
-        <p>A survival horror game where players hold a rooftop base above a 66-floor building and scavenge the floors below for supplies.</p>
+      <article class="card" data-k="web">
+        <span class="kind">Mobile · Healthcare · Group Project</span>
+        <h3>BabyCare: Your Baby's Companion</h3>
+        <p>An Android app that helps parents manage their baby's health in one place. Built with my group for CC 109 Mobile Programming.</p>
         <ul>
-          <li>Building generator for all 66 floors</li>
-          <li>Shared base: players feed the hearth and craft at the table</li>
-          <li>Separate services for base, loot and config</li>
+          <li>Baby profiles, with more than one baby per account</li>
+          <li>Vaccination and feeding schedules with automatic reminders</li>
+          <li>Feeding history, vitamin intake and medical records</li>
+          <li>Map of pediatric clinics within 5 km, with walking, biking and driving travel times</li>
         </ul>
-        <div class="chips"><span class="chip">Luau</span><span class="chip">Roblox Studio</span><span class="chip">Level Design</span></div>
-      </article>
-
-      <article class="card" data-k="game">
-        <span class="kind">Roblox · Party Game</span>
-        <h3>Bomb the Player</h3>
-        <p>A fast party game, set up like a professional codebase: synced with Rojo, linted and formatted, with remotes and configs in one place.</p>
-        <div class="chips"><span class="chip">Luau</span><span class="chip">Rojo</span><span class="chip">Selene</span><span class="chip">StyLua</span></div>
-      </article>
-
-      <article class="card" data-k="game">
-        <span class="kind">Roblox · Simulator</span>
-        <h3>Zodiac Witch Farm</h3>
-        <p>Players fly broomsticks, break stars and rebuild the 12 zodiac constellations. The server decides every outcome, and services load on their own at startup.</p>
-        <div class="chips"><span class="chip">Luau</span><span class="chip">Rojo</span><span class="chip">Wally</span></div>
+        <div class="chips"><span class="chip">Android</span><span class="chip">Maps &amp; Location</span><span class="chip">Notifications</span></div>
       </article>
 
       <article class="card" data-k="game">
         <span class="kind">3D Art · Pipeline</span>
         <h3>Blender Asset Pipeline</h3>
-        <p>Python scripts that generate game-ready models (pets, guardians, crystals, fences, shops) and export them as FBX for Roblox, kept under triangle limits.</p>
+        <p>Python scripts that generate the game-ready models for Step A Grass (pets, guardians, crystals, fences, shops) and export them as FBX for Roblox, kept under triangle limits.</p>
         <div class="chips"><span class="chip">Blender</span><span class="chip">Python (bpy)</span><span class="chip">FBX</span><span class="chip">Low-poly</span></div>
-      </article>
-
-      <article class="card" data-k="desktop">
-        <span class="kind">Desktop · Healthcare</span>
-        <h3>Dental Clinic Management System</h3>
-        <p>A Windows app for a dental clinic: patients, doctors, appointments, services, payments and installment plans, and room status.</p>
-        <div class="chips"><span class="chip">VB.NET</span><span class="chip">WinForms</span><span class="chip">SQL Server</span></div>
-      </article>
-
-      <article class="card" data-k="desktop">
-        <span class="kind">Desktop · Healthcare</span>
-        <h3>OrthoTrack</h3>
-        <p>Appointments and a dashboard for an orthodontic clinic, with patient records and popup forms for scheduling.</p>
-        <div class="chips"><span class="chip">VB.NET</span><span class="chip">WinForms</span></div>
-      </article>
-
-      <article class="card" data-k="desktop">
-        <span class="kind">Desktop · Lab</span>
-        <h3>TTS VR Lab</h3>
-        <p>A C# lab app that reads typed text aloud using Windows speech synthesis.</p>
-        <div class="chips"><span class="chip">C#</span><span class="chip">.NET</span><span class="chip">System.Speech</span></div>
       </article>
 
       <article class="card" data-k="web">

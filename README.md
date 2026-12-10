@@ -1,6 +1,6 @@
 # Chynaleen C. Noquera — Portfolio
 
-My personal portfolio site: web, mobile, desktop and Roblox game projects.
+My personal portfolio site: web, mobile and Roblox game projects.
 
 **Live:** https://chinichii.github.io
 
