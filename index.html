@@ -90,6 +90,10 @@ section{padding:72px 0}
 @media (max-width:640px){.gallery{grid-template-columns:repeat(2,1fr)}}
 .gallery img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block;transition:transform .2s}
 .gallery a:hover img{transform:scale(1.03)}
+.phones{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.phones img{width:100%;aspect-ratio:9/18;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line);display:block;transition:transform .2s}
+.phones a:hover img{transform:translateY(-3px)}
+@media (max-width:640px){.phones{grid-template-columns:repeat(2,1fr)}}
 .hidden{display:none!important}
 
 /* contact */
@@ -186,6 +190,27 @@ footer{padding:40px 0;color:var(--muted);font-size:.85rem;text-align:center}
         </div>
       </article>
 
+      <article class="card feature" data-k="web">
+        <div>
+          <span class="kind">Mobile · Healthcare · Group Project</span>
+          <h3>BabyCare: Your Baby's Companion</h3>
+          <p>An Android app that helps parents manage their baby's health in one place. Built with my group for CC 109 Mobile Programming.</p>
+          <ul>
+            <li>Baby profiles, with more than one baby per account</li>
+            <li>Vaccination and feeding schedules with automatic reminders</li>
+            <li>Feeding history, vitamin intake and medical records</li>
+            <li>Map of pediatric clinics within 5 km, with walking, biking and driving travel times</li>
+          </ul>
+          <div class="chips"><span class="chip">Java</span><span class="chip">Android Studio</span><span class="chip">Maps &amp; Location</span><span class="chip">Notifications</span></div>
+        </div>
+        <div class="phones">
+          <a href="assets/babycare/profiles.webp" target="_blank"><img src="assets/babycare/profiles.webp" alt="BabyCare baby profiles screen" loading="lazy"></a>
+          <a href="assets/babycare/vaccines.webp" target="_blank"><img src="assets/babycare/vaccines.webp" alt="BabyCare vaccine schedule with reminders" loading="lazy"></a>
+          <a href="assets/babycare/clinics.webp" target="_blank"><img src="assets/babycare/clinics.webp" alt="BabyCare map of nearby pediatric clinics with navigation" loading="lazy"></a>
+          <a href="assets/babycare/feeding.webp" target="_blank"><img src="assets/babycare/feeding.webp" alt="BabyCare feeding history screen" loading="lazy"></a>
+        </div>
+      </article>
+
       <article class="card" data-k="web">
         <span class="kind">Capstone · Web + Mobile</span>
         <h3>Pharmacy Prescription &amp; Dispensing System</h3>
@@ -211,19 +236,6 @@ footer{padding:40px 0;color:var(--muted);font-size:.85rem;text-align:center}
           <li>Bulk shipping tool and customer chat with FAQs</li>
         </ul>
         <div class="chips"><span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Tailwind v4</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">Auth.js</span></div>
-      </article>
-
-      <article class="card" data-k="web">
-        <span class="kind">Mobile · Healthcare · Group Project</span>
-        <h3>BabyCare: Your Baby's Companion</h3>
-        <p>An Android app that helps parents manage their baby's health in one place. Built with my group for CC 109 Mobile Programming.</p>
-        <ul>
-          <li>Baby profiles, with more than one baby per account</li>
-          <li>Vaccination and feeding schedules with automatic reminders</li>
-          <li>Feeding history, vitamin intake and medical records</li>
-          <li>Map of pediatric clinics within 5 km, with walking, biking and driving travel times</li>
-        </ul>
-        <div class="chips"><span class="chip">Java</span><span class="chip">Android Studio</span><span class="chip">Maps &amp; Location</span><span class="chip">Notifications</span></div>
       </article>
 
       <article class="card" data-k="game">
