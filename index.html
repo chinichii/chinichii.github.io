@@ -7,285 +7,151 @@
 <meta name="description" content="Chynaleen C. Noquera is a UI/UX and front-end developer from Taguig City, Philippines. Web, Android and Flutter apps, from wireframe to working screen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#16110e; --bg2:#1d1713; --card:#231c17; --line:#3a2f28; --line2:#4b3d34;
-  --ink:#f1e8de; --mute:#a7988a; --dim:#76685c;
-  --cu:#c9733f; --cu2:#e3a477; --cu-ink:#1a120d;
-  --r:18px; --max:1180px;
+  --paper:#f3efe8; --panel:#e9e3d9; --ink:#1c1915; --mute:#6f675d; --line:#d8d0c4;
+  --accent:#b4532a; --max:1160px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;background:var(--paper);color:var(--ink);font-family:"Instrument Sans",system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
-.cond{font-stretch:62%;font-weight:800;text-transform:uppercase;line-height:.88;letter-spacing:-.01em}
-.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0}
-.eyebrow{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--cu2);font-weight:600}
-.eyebrow::before{content:"";width:28px;height:1px;background:var(--cu)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border:1px solid var(--line2);border-radius:999px;font-weight:600;font-size:15px;transition:.2s}
-.btn:hover{border-color:var(--cu);color:var(--cu2)}
-.btn.solid{background:var(--cu);border-color:var(--cu);color:var(--cu-ink)}
-.btn.solid:hover{background:var(--cu2);border-color:var(--cu2);color:var(--cu-ink)}
-.chip{display:inline-block;padding:5px 12px;border:1px solid var(--line2);border-radius:999px;font-size:13px;color:var(--mute)}
-section{padding:110px 0}
-h2.title{font-size:clamp(52px,8vw,104px);margin:18px 0 0}
+::selection{background:var(--accent);color:var(--paper)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+.label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.link{border-bottom:1px solid currentColor;padding-bottom:1px;transition:color .2s}
+.link:hover{color:var(--accent)}
+section{padding:120px 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-bottom:64px}
+.sec-head h2{font-size:clamp(40px,5vw,60px);line-height:1.05}
 
 /* nav */
-.top{position:sticky;top:0;z-index:50;background:rgba(22,17,14,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
-.logo{font-weight:800;font-size:20px;font-stretch:80%}
-.logo i{color:var(--cu);font-style:normal}
-.links{display:flex;gap:30px;font-size:15px;color:var(--mute)}
-.links a:hover{color:var(--ink)}
-.status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
-.status::before{content:"";width:8px;height:8px;border-radius:50%;background:#6fcf7f;box-shadow:0 0 0 4px rgba(111,207,127,.15)}
+.top{position:sticky;top:0;z-index:20;background:rgba(243,239,232,.9);backdrop-filter:blur(8px)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;font-size:15px}
+.top nav{display:flex;gap:28px;color:var(--mute)}
+.top nav a:hover{color:var(--ink)}
 
 /* hero */
-.hero{padding:80px 0 60px}
-.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center}
-.hero h1{font-size:clamp(64px,10vw,138px);margin:22px 0 26px}
-.hero h1 .cu{color:var(--cu)}
-.hero h1 .serif{display:block;font-size:.4em;line-height:1.1;margin-top:16px;color:var(--cu2)}
-.lead{max-width:520px;color:var(--mute);font-size:18px}
-.lead b{color:var(--ink);font-weight:600}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 22px}
-.codeline{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--dim)}
-.collage{position:relative;height:520px}
-.browser{position:absolute;left:0;top:30px;width:88%;background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45)}
-.browser .bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
-.browser .bar span{width:9px;height:9px;border-radius:50%;background:var(--line2)}
-.phone{position:absolute;width:150px;border-radius:24px;overflow:hidden;border:5px solid #0d0a08;box-shadow:0 24px 50px rgba(0,0,0,.55);background:#0d0a08}
-.phone.a{right:2%;top:170px;transform:rotate(5deg)}
-.phone.b{right:30%;top:250px;transform:rotate(-6deg)}
-.badge{position:absolute;left:-14px;bottom:0;width:128px;height:128px;border-radius:50%;background:var(--cu);color:var(--cu-ink);display:grid;place-items:center;z-index:3}
-.badge svg{position:absolute;inset:0;animation:spin 18s linear infinite}
-.badge b{font-size:30px;font-weight:800;font-stretch:70%}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.badge svg{animation:none}html{scroll-behavior:auto}}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:70px}
-.stats div{padding:26px 20px 0;border-right:1px solid var(--line)}
-.stats div:last-child{border-right:0}
-.stats b{display:block;font-size:56px;font-stretch:62%;font-weight:800;line-height:1;color:var(--ink)}
-.stats span{font-size:14px;color:var(--mute)}
-
-/* what I do */
-.do{display:grid;grid-template-columns:260px 1fr;gap:50px}
-.do h2{font-size:64px;margin-top:16px}
-.do p.intro{color:var(--mute);margin-top:18px;font-size:16px}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;position:relative;transition:.25s}
-.card:hover{border-color:var(--cu)}
-.card .n{position:absolute;top:24px;right:26px;font-size:13px;color:var(--dim);font-family:ui-monospace,Consolas,monospace}
-.card svg{width:34px;height:34px;stroke:var(--cu2);fill:none;stroke-width:1.6;margin-bottom:18px}
-.card h3{font-size:22px;font-weight:700;margin-bottom:8px}
-.card p{color:var(--mute);font-size:15px}
+.hero{padding:120px 0 100px}
+.hero h1{font-size:clamp(48px,7.4vw,104px);line-height:1;max-width:14ch}
+.hero h1 em{color:var(--accent)}
+.hero-foot{display:grid;grid-template-columns:200px 1fr auto;gap:40px;margin-top:72px;align-items:end}
+.hero-foot p{max-width:520px;color:var(--mute)}
+.hero-foot p b{color:var(--ink);font-weight:500}
+.avail{display:inline-flex;align-items:center;gap:8px}
+.avail::before{content:"";width:7px;height:7px;border-radius:50%;background:#4f9a5d}
 
 /* work */
-#work{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.work-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
-.work-head p{max-width:360px;color:var(--mute)}
-.proj{display:grid;grid-template-columns:1fr 1.15fr;gap:50px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
-.proj.flip .info{order:2}
-.proj .num{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--cu-ink);background:var(--cu);padding:3px 10px;border-radius:6px;margin-bottom:18px}
-.proj .meta{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
-.proj h3{font-size:clamp(44px,6vw,72px)}
-.proj .role{font-size:22px;color:var(--cu2);margin:10px 0 16px;display:block}
-.proj p.desc{color:var(--mute)}
-.proj ul{list-style:none;margin:18px 0}
-.proj li{position:relative;padding-left:22px;margin:6px 0;font-size:15px}
-.proj li::before{content:"—";position:absolute;left:0;color:var(--cu)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.shot{border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:var(--card)}
-.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
-.thumbs img{border-radius:10px;border:1px solid var(--line);aspect-ratio:16/10;object-fit:cover;width:100%}
-.phones{display:flex;gap:14px;justify-content:center;align-items:flex-start}
-.phones img{width:100%;max-width:170px;min-width:0;flex:1;border-radius:22px;border:5px solid #0d0a08;box-shadow:0 20px 40px rgba(0,0,0,.4)}
-.phones img:nth-child(even){margin-top:36px}
+.proj{padding:72px 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0;padding-top:0}
+.proj-head{display:grid;grid-template-columns:200px 1fr 1fr;gap:40px;margin-bottom:40px}
+.proj-head .n{font-family:"Instrument Serif",serif;font-size:24px;color:var(--accent)}
+.proj-head h3{font-size:clamp(34px,4vw,48px);line-height:1.05}
+.proj-head .role{color:var(--mute);font-size:15px;margin-top:8px}
+.proj-head .desc{color:var(--mute)}
+.proj-head ul{list-style:none;margin-top:16px;font-size:15px}
+.proj-head li{padding:7px 0;border-top:1px solid var(--line)}
+.stack{margin-top:16px;font-size:14px;color:var(--mute)}
+.proj-head .link{display:inline-block;margin-top:20px;font-weight:500}
+.stage{background:var(--panel);border-radius:6px;padding:48px}
+.stage .main{border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 18px 40px -18px rgba(40,25,10,.35)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.grid4 img{border-radius:3px;aspect-ratio:1280/700;object-fit:cover;width:100%}
+.web .grid4 img{aspect-ratio:16/10;object-position:top}
+.phones{display:flex;justify-content:center;gap:28px}
+.phones img{flex:1;min-width:0;max-width:220px;border-radius:22px;border:5px solid #1c1915;box-shadow:0 18px 40px -16px rgba(40,25,10,.45)}
 
 /* about */
-.about{display:grid;grid-template-columns:340px 1fr;gap:60px;align-items:start}
-.idcard{background:var(--card);border:1px solid var(--line2);border-radius:22px;padding:30px;position:sticky;top:96px}
-.idcard .mono{width:84px;height:84px;border-radius:20px;background:var(--cu);color:var(--cu-ink);display:grid;place-items:center;font-size:36px;font-weight:800;font-stretch:70%;margin-bottom:24px}
-.idcard dl{display:grid;gap:14px}
-.idcard dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.idcard dd{font-size:15px}
-.about h2{font-size:clamp(52px,7vw,92px);margin:16px 0 26px}
-.about h2 .serif{color:var(--cu2)}
-.about p{color:var(--mute);margin-bottom:16px;max-width:620px}
-.about p b{color:var(--ink);font-weight:600}
-.checks{list-style:none;margin:26px 0;display:grid;gap:12px}
-.checks li{display:flex;gap:12px;align-items:flex-start}
-.checks li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:rgba(201,115,63,.16);color:var(--cu2);display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:2px}
-.course{font-size:14px;color:var(--dim);border-top:1px solid var(--line);padding-top:18px;margin-top:10px}
+.about{display:grid;grid-template-columns:200px 1fr 300px;gap:40px}
+.about .body p{margin-bottom:18px;max-width:560px;color:var(--mute)}
+.about .body p:first-child{font-family:"Instrument Serif",serif;font-size:30px;line-height:1.25;color:var(--ink)}
+dl.facts div{padding:12px 0;border-top:1px solid var(--line)}
+dl.facts dt{font-size:13px;color:var(--mute)}
+dl.facts dd{font-size:15px}
 
-/* skills bento */
-#skills{background:var(--bg2);border-top:1px solid var(--line)}
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:50px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
-.box h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--cu2);margin-bottom:14px;font-weight:600}
-.box .chips{margin-top:0}
-.span2{grid-column:span 2}.span3{grid-column:span 3}.span4{grid-column:span 4}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
-.steps div{counter-increment:s;border-top:2px solid var(--line2);padding-top:14px}
-.steps div::before{content:"0" counter(s);font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--cu)}
-.steps b{display:block;margin:4px 0;font-size:16px}
-.steps span{font-size:14px;color:var(--mute)}
-.ctabox{background:var(--cu);color:var(--cu-ink);border:0;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
-.ctabox h3{font-size:54px}
-.ctabox p{font-size:15px}
-.ctabox .btn{background:var(--cu-ink);color:var(--ink);border-color:var(--cu-ink);align-self:flex-start}
-.ctabox .btn:hover{color:var(--cu2)}
+/* skills / training */
+.cols{display:grid;grid-template-columns:200px repeat(3,minmax(0,1fr));gap:40px}
+.cols h4{font-weight:500;font-size:15px;margin-bottom:12px}
+.cols ul{list-style:none;color:var(--mute);font-size:15px}
+.cols li{padding:3px 0}
+.rows{display:grid;grid-template-columns:200px 1fr;gap:40px}
+.row{display:grid;grid-template-columns:110px 1fr auto;gap:24px;padding:16px 0;border-top:1px solid var(--line);font-size:16px}
+.row .y,.row .o{color:var(--mute);font-size:15px}
 
-/* training */
-.tl{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:50px}
-.tl h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:10px;font-weight:600}
-.row{display:grid;grid-template-columns:90px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
-.row .y{font-family:ui-monospace,Consolas,monospace;color:var(--cu2);font-size:14px;padding-top:2px}
-.row b{display:block;font-weight:600}
-.row span{color:var(--mute);font-size:14px}
+/* contact */
+.contact h2{font-size:clamp(44px,7vw,96px);line-height:1}
+.contact .mail{display:inline-block;margin-top:36px;font-family:"Instrument Serif",serif;font-size:clamp(24px,3.6vw,44px);border-bottom:1px solid var(--ink);word-break:break-all;transition:color .2s,border-color .2s}
+.contact .mail:hover{color:var(--accent);border-color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer nav{display:flex;gap:22px}
+footer a:hover{color:var(--ink)}
 
-/* footer */
-footer{border-top:1px solid var(--line);padding:80px 0 40px}
-footer .big{font-size:clamp(60px,12vw,170px)}
-footer .big span{color:var(--cu)}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:40px;color:var(--dim);font-size:14px}
-.foot .fl{display:flex;gap:24px}
-.foot a:hover{color:var(--ink)}
-
-@media (max-width:1000px){
-  .hero .grid,.proj,.about,.do,.tl{grid-template-columns:minmax(0,1fr)}
-  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .proj.flip .info{order:0}
-  .collage{height:460px;max-width:620px}
-  .idcard{position:static}
-  .bento{grid-template-columns:repeat(2,1fr)}
-  .span2,.span3,.span4{grid-column:span 2}
-  .links{display:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:900px){
+  .sec-head,.proj-head,.about,.rows,.hero-foot{grid-template-columns:minmax(0,1fr);gap:20px}
+  .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols>.label{grid-column:1/-1}
+  .stage{padding:28px}
+  .top nav{display:none}
 }
-@media (max-width:640px){
+@media (max-width:600px){
   body{font-size:16px}
-  section{padding:80px 0}
   .wrap{padding:0 20px}
-  .collage{height:330px}
-  .phone{width:105px;border-width:4px;border-radius:18px}
-  .phone.a{top:110px}.phone.b{top:170px}
-  .badge{width:96px;height:96px;left:-6px}
-  .badge b{font-size:24px}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .bento{grid-template-columns:minmax(0,1fr)}
-  .span2,.span3,.span4{grid-column:span 1}
-  .stats div:nth-child(2){border-right:0}
-  .stats div{padding-bottom:20px}
-  .stats b{font-size:44px}
-  .cards{grid-template-columns:1fr}
-  .thumbs{grid-template-columns:repeat(2,1fr)}
-  .phones{gap:8px}
+  section{padding:80px 0}
+  .hero{padding:72px 0 64px}
+  .hero-foot{margin-top:44px}
+  .stage{padding:16px}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+  .phones{gap:10px}
   .phones img{border-width:3px;border-radius:14px}
-  .steps{grid-template-columns:1fr 1fr}
-  .status{display:none}
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .row{grid-template-columns:72px 1fr;gap:12px}
+  .row .o{grid-column:2}
+  .about .body p:first-child{font-size:25px}
 }
 </style>
 </head>
 <body>
 
-<nav class="top">
+<header class="top">
   <div class="wrap">
-    <a href="#top" class="logo">Chynaleen<i>.</i></a>
-    <div class="links">
-      <a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
-    </div>
-    <span class="status">Open to work</span>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap">
-    <div class="grid">
-      <div>
-        <p class="eyebrow">UI/UX &amp; Front-End Developer</p>
-        <h1 class="cond"><span class="cu">I design</span><br>&amp; I build<span class="serif">the screens people actually use.</span></h1>
-        <p class="lead">I'm <b>Chynaleen C. Noquera</b>, an Information Systems graduate from Taguig City University. I take an app from wireframe to working screen, for the web, Android and Flutter.</p>
-        <div class="cta">
-          <a class="btn solid" href="#work">See my work ↓</a>
-          <a class="btn" href="https://github.com/chinichii" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-        <p class="codeline">// figma → code → shipped</p>
-      </div>
-      <div class="collage" aria-hidden="true">
-        <div class="browser">
-          <div class="bar"><span></span><span></span><span></span></div>
-          <img src="assets/hawsprint/home.webp" alt="">
-        </div>
-        <div class="phone a"><img src="assets/pharmacy/dash.webp" alt=""></div>
-        <div class="phone b"><img src="assets/babycare/vaccines.webp" alt=""></div>
-        <div class="badge">
-          <svg viewBox="0 0 128 128"><defs><path id="c" d="M64,64 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs>
-            <text font-size="11" font-weight="700" letter-spacing="2.4" fill="#1a120d"><textPath href="#c">UI/UX · FRONT-END · MOBILE · WEB ·</textPath></text></svg>
-          <b>CN</b>
-        </div>
-      </div>
-    </div>
-    <div class="stats">
-      <div><b>4</b><span>Projects built</span></div>
-      <div><b>3</b><span>Platforms: web, mobile, desktop</span></div>
-      <div><b>4</b><span>Trainings &amp; certificates</span></div>
-      <div><b>60+</b><span>3D models made in Blender</span></div>
-    </div>
+    <a href="#top">Chynaleen Noquera</a>
+    <nav><a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
 
-<section>
-  <div class="wrap do">
-    <div>
-      <p class="eyebrow">What I do</p>
-      <h2 class="cond">Design<br>to code</h2>
-      <p class="intro">I like owning the whole screen: how it looks, how it feels, and the data behind it.</p>
-    </div>
-    <div class="cards">
-      <div class="card"><span class="n">01</span>
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
-        <h3>UI/UX Design</h3><p>Wireframes, user flows and prototypes in Figma, with clear hierarchy and readable type.</p></div>
-      <div class="card"><span class="n">02</span>
-        <svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>
-        <h3>Front-End Web</h3><p>Responsive pages that work on a phone as well as on a laptop.</p></div>
-      <div class="card"><span class="n">03</span>
-        <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
-        <h3>Mobile Apps</h3><p>Android apps in Java with XML layouts, and cross-platform apps in Flutter.</p></div>
-      <div class="card"><span class="n">04</span>
-        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
-        <h3>Back-End &amp; Data</h3><p>MySQL, PostgreSQL and SQLite databases, and the APIs that connect them to the screens.</p></div>
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <h1 class="serif">I design screens in Figma, then <em>build them</em> in code.</h1>
+    <div class="hero-foot">
+      <span class="label">UI/UX &amp; Front-End</span>
+      <p>I'm <b>Chynaleen C. Noquera</b>, an Information Systems graduate from Taguig City University. I work on web, Android and Flutter apps, from the first wireframe to the working screen.</p>
+      <span class="avail label">Open to work</span>
     </div>
   </div>
-</section>
+</div>
 
 <section id="work">
   <div class="wrap">
-    <div class="work-head">
-      <div><p class="eyebrow">Portfolio</p><h2 class="title cond">Selected work</h2></div>
-      <p>Four projects from school and freelance work, shown with screens from the actual builds.</p>
-    </div>
+    <div class="sec-head"><span class="label">Selected work</span><h2 class="serif">Four projects, shown with screens from the real builds.</h2></div>
 
-    <article class="proj">
-      <div class="info">
-        <span class="num">01</span>
-        <p class="meta">Web app · E-commerce · 2026</p>
-        <h3 class="cond">Haw's Print</h3>
-        <span class="role serif">Front-end &amp; back-end developer, UI designer</span>
-        <p class="desc">An online store for custom gifts. Customers design their own print products in the browser, then order them.</p>
-        <ul>
-          <li>Product designer for text and images, with live preview</li>
-          <li>Cart, checkout, GCash payment upload and order tracking</li>
-          <li>Admin side for orders, payment checks, stock and sales reports</li>
-        </ul>
-        <div class="chips"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Tailwind</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">Vercel</span></div>
-        <div class="cta" style="margin:22px 0 0"><a class="btn solid" href="https://customizer-weld.vercel.app/" target="_blank" rel="noopener">Visit live site ↗</a></div>
+    <article class="proj web">
+      <div class="proj-head">
+        <div><span class="n">01</span><p class="label" style="margin-top:6px">Web · 2026</p></div>
+        <div><h3 class="serif">Haw's Print</h3><p class="role">Front-end &amp; back-end developer, UI designer</p>
+          <a class="link" href="https://customizer-weld.vercel.app/" target="_blank" rel="noopener">Visit live site ↗</a></div>
+        <div><p class="desc">An online store for custom gifts. Customers design their own print products in the browser, then order them.</p>
+          <ul><li>Product designer for text and images, with live preview</li><li>Cart, checkout, GCash payment upload and order tracking</li><li>Admin side for orders, payments, stock and sales reports</li></ul>
+          <p class="stack">Next.js · TypeScript · Tailwind · Prisma · PostgreSQL</p></div>
       </div>
-      <div>
-        <div class="shot"><img src="assets/hawsprint/studio.webp" alt="Haw's Print design studio with a tote bag being customized" loading="lazy"></div>
-        <div class="thumbs">
+      <div class="stage">
+        <img class="main" src="assets/hawsprint/studio.webp" alt="Haw's Print design studio with a tote bag being customized" loading="lazy">
+        <div class="grid4">
           <img src="assets/hawsprint/home.webp" alt="Haw's Print home page" loading="lazy">
           <img src="assets/hawsprint/products.webp" alt="Haw's Print product list" loading="lazy">
           <img src="assets/hawsprint/detail.webp" alt="Haw's Print product page" loading="lazy">
@@ -294,43 +160,30 @@ footer .big span{color:var(--cu)}
       </div>
     </article>
 
-    <article class="proj flip">
-      <div class="info">
-        <span class="num">02</span>
-        <p class="meta">Capstone · Web + Mobile · 2026</p>
-        <h3 class="cond">Care About Us Pharmacy</h3>
-        <span class="role serif">UI/UX &amp; mobile developer, database collaborator</span>
-        <p class="desc">A pharmacy system that follows a prescription from the doctor's order to the moment the medicine is dispensed.</p>
-        <ul>
-          <li>Reads prescriptions with OCR, and the pharmacist can correct the result</li>
-          <li>QR codes for looking up and dispensing prescriptions</li>
-          <li>Stock batches, dispense alerts and PDF reports</li>
-          <li>Flutter app connected to the same Laravel API</li>
-        </ul>
-        <div class="chips"><span class="chip">Flutter</span><span class="chip">Laravel</span><span class="chip">PHP</span><span class="chip">MySQL</span><span class="chip">REST API</span></div>
+    <article class="proj">
+      <div class="proj-head">
+        <div><span class="n">02</span><p class="label" style="margin-top:6px">Capstone · 2026</p></div>
+        <div><h3 class="serif">Care About Us Pharmacy</h3><p class="role">UI/UX &amp; mobile developer, database collaborator</p></div>
+        <div><p class="desc">A pharmacy system that follows a prescription from the doctor's order to the moment the medicine is dispensed.</p>
+          <ul><li>Scan a prescription's QR code to look it up and dispense it</li><li>Blocks over-dispensing of controlled medicines</li><li>Reads prescriptions with OCR, with pharmacist correction</li><li>Stock batches, dispense alerts and PDF reports</li></ul>
+          <p class="stack">Flutter · Laravel · PHP · MySQL · REST API</p></div>
       </div>
-      <div class="phones">
+      <div class="stage phones">
         <img src="assets/pharmacy/login.webp" alt="Pharmacy app sign-in screen" loading="lazy">
         <img src="assets/pharmacy/dash.webp" alt="Pharmacy app dashboard" loading="lazy">
-        <img src="assets/pharmacy/patients.webp" alt="Pharmacy app patient list, names blurred" loading="lazy">
+        <img src="assets/pharmacy/qr-check.webp" alt="Over-dispensing check blocking a scanned prescription" loading="lazy">
       </div>
     </article>
 
     <article class="proj">
-      <div class="info">
-        <span class="num">03</span>
-        <p class="meta">Android app · Group project · 2025</p>
-        <h3 class="cond">BabyCare</h3>
-        <span class="role serif">UI/UX &amp; mobile front-end developer</span>
-        <p class="desc">An Android app that helps parents keep track of their baby's health in one place.</p>
-        <ul>
-          <li>Baby profiles, with more than one baby per account</li>
-          <li>Feeding timer and vaccination schedules with reminders</li>
-          <li>Map of pediatric clinics within 5 km, with travel times</li>
-        </ul>
-        <div class="chips"><span class="chip">Android Studio</span><span class="chip">Java</span><span class="chip">XML</span><span class="chip">PHP</span><span class="chip">MySQL</span></div>
+      <div class="proj-head">
+        <div><span class="n">03</span><p class="label" style="margin-top:6px">Android · 2025</p></div>
+        <div><h3 class="serif">BabyCare</h3><p class="role">UI/UX &amp; mobile front-end developer</p></div>
+        <div><p class="desc">An Android app that helps parents keep track of their baby's health in one place.</p>
+          <ul><li>Baby profiles, with more than one baby per account</li><li>Feeding timer and vaccine schedules with reminders</li><li>Map of pediatric clinics within 5 km</li></ul>
+          <p class="stack">Java · XML · PHP · MySQL</p></div>
       </div>
-      <div class="phones">
+      <div class="stage phones">
         <img src="assets/babycare/profiles.webp" alt="BabyCare baby profiles" loading="lazy">
         <img src="assets/babycare/vaccines.webp" alt="BabyCare vaccine schedule" loading="lazy">
         <img src="assets/babycare/feeding.webp" alt="BabyCare feeding log" loading="lazy">
@@ -338,27 +191,21 @@ footer .big span{color:var(--cu)}
       </div>
     </article>
 
-    <article class="proj flip">
-      <div class="info">
-        <span class="num">04</span>
-        <p class="meta">Roblox game · 2026</p>
-        <h3 class="cond">Step A Grass</h3>
-        <span class="role serif">Game designer, 3D artist &amp; UI</span>
-        <p class="desc">A creature-collecting game. Players walk through tall grass to find wild pets, fight guardian bosses and survive weather events.</p>
-        <ul>
-          <li>Dozens of pets, all modeled in Blender</li>
-          <li>Designed the store, game passes and skill icons</li>
-          <li>Boss arenas and rotating weather events</li>
-        </ul>
-        <div class="chips"><span class="chip">Roblox Studio</span><span class="chip">Luau</span><span class="chip">Blender</span></div>
+    <article class="proj">
+      <div class="proj-head">
+        <div><span class="n">04</span><p class="label" style="margin-top:6px">Roblox · 2026</p></div>
+        <div><h3 class="serif">Step A Grass</h3><p class="role">Game designer, 3D artist &amp; UI</p></div>
+        <div><p class="desc">A creature-collecting game. Players walk through tall grass to find wild pets, fight guardian bosses and survive weather events.</p>
+          <ul><li>Dozens of pets, all modeled in Blender</li><li>Designed the store, game pass and HUD</li><li>Boss arenas and rotating weather events</li></ul>
+          <p class="stack">Roblox Studio · Luau · Blender</p></div>
       </div>
-      <div>
-        <div class="shot"><img src="assets/sag/colossus.webp" alt="Step A Grass boss arena with glowing grass" loading="lazy"></div>
-        <div class="thumbs">
+      <div class="stage">
+        <img class="main" src="assets/sag/colossus.webp" alt="Boss arena with glowing crystal grass" loading="lazy">
+        <div class="grid4">
           <img src="assets/sag/wild-pet.webp" alt="A wild pet appears in the tall grass" loading="lazy">
           <img src="assets/sag/blizzard.webp" alt="Blizzard weather event" loading="lazy">
-          <img src="assets/sag/stomp-pass.webp" alt="Stomp game pass" loading="lazy">
-          <img src="assets/skill-icons.webp" alt="Skill icons" loading="lazy">
+          <img src="assets/sag/stomp-pass.webp" alt="Stomp Pass reward track" loading="lazy">
+          <img src="assets/sag/store.webp" alt="In-game store" loading="lazy">
         </div>
       </div>
     </article>
@@ -367,86 +214,57 @@ footer .big span{color:var(--cu)}
 
 <section id="about">
   <div class="wrap about">
-    <aside class="idcard">
-      <div class="mono">CN.</div>
-      <dl>
-        <div><dt>Degree</dt><dd>BS Information Systems</dd></div>
-        <div><dt>School</dt><dd>Taguig City University</dd></div>
-        <div><dt>Based in</dt><dd>Taguig City, Philippines</dd></div>
-        <div><dt>Focus</dt><dd>UI/UX, front-end web &amp; mobile</dd></div>
-      </dl>
-    </aside>
-    <div>
-      <p class="eyebrow">About me</p>
-      <h2 class="cond">Hi, I'm <span class="serif">Chynaleen.</span></h2>
-      <p>I started with layouts and colors, then wanted to know how the screens actually work. Now I do both. <b>I design in Figma, then build the same screens in code</b>, so what ships matches what was planned.</p>
-      <p>Most of my projects began as school requirements and turned into things people can use: a pharmacy system, a baby care app, a print shop store. I care about the small stuff, like spacing, labels, and what a screen shows when the list is empty.</p>
-      <ul class="checks">
-        <li>TESDA-trained in UI and UX design (2026)</li>
-        <li>Built for web, Android, Flutter and desktop</li>
-        <li>Comfortable with both design and databases</li>
-      </ul>
-      <p class="course">Coursework: Systems Analysis &amp; Design · Web &amp; Mobile App Development · Human-Computer Interaction · Database Management · Software Engineering</p>
+    <span class="label">About</span>
+    <div class="body">
+      <p>I started with layouts and colors, then wanted to know how the screens actually work. Now I do both.</p>
+      <p>I design in Figma, then build the same screens in code, so what ships matches what was planned. Most of my projects began as school requirements and turned into things people can use: a pharmacy system, a baby care app, a print shop.</p>
+      <p>I care about the small stuff, like spacing, labels, and what a screen shows when the list is empty.</p>
     </div>
+    <dl class="facts">
+      <div><dt>Degree</dt><dd>BS Information Systems</dd></div>
+      <div><dt>School</dt><dd>Taguig City University</dd></div>
+      <div><dt>Based in</dt><dd>Taguig City, Philippines</dd></div>
+      <div><dt>Focus</dt><dd>UI/UX, front-end web &amp; mobile</dd></div>
+    </dl>
   </div>
 </section>
 
 <section id="skills">
-  <div class="wrap">
-    <p class="eyebrow">Skills</p>
-    <h2 class="title cond">My toolkit</h2>
-    <div class="bento">
-      <div class="box span3"><h4>UI/UX design</h4><div class="chips"><span class="chip">Figma</span><span class="chip">Canva</span><span class="chip">Wireframing</span><span class="chip">User flows</span><span class="chip">Responsive design</span><span class="chip">Visual hierarchy</span><span class="chip">Material Design</span><span class="chip">Color &amp; typography</span></div></div>
-      <div class="box span3"><h4>Front-end</h4><div class="chips"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Flutter / Dart</span><span class="chip">Android XML</span><span class="chip">PHP</span><span class="chip">Joomla</span></div></div>
-      <div class="box span2"><h4>Desktop</h4><div class="chips"><span class="chip">C# WinForms</span><span class="chip">VB.NET</span><span class="chip">Java</span></div></div>
-      <div class="box span2"><h4>Databases</h4><div class="chips"><span class="chip">MySQL</span><span class="chip">Supabase</span><span class="chip">Neon</span><span class="chip">SQLite</span><span class="chip">SQL Server</span></div></div>
-      <div class="box span2"><h4>Design &amp; AI tools</h4><div class="chips"><span class="chip">Photoshop</span><span class="chip">ChatGPT / Gemini</span><span class="chip">AI images</span><span class="chip">Icon design</span><span class="chip">Video editing</span></div></div>
-      <div class="box span4"><h4>How I work</h4>
-        <div class="steps">
-          <div><b>Understand</b><span>Who uses it, and what they need to get done</span></div>
-          <div><b>Wireframe</b><span>Flows and layouts in Figma before any code</span></div>
-          <div><b>Build</b><span>Turn the design into working screens</span></div>
-          <div><b>Test &amp; fix</b><span>Try it on real devices, then clean it up</span></div>
-        </div>
-      </div>
-      <div class="box span2 ctabox" id="contact">
-        <h3 class="cond">Let's work together.</h3>
-        <p>Have a project or an opening? Email me at <a href="mailto:noqueraa.chynaleenn@gmail.com" style="text-decoration:underline;font-weight:600;word-break:break-all">noqueraa.chynaleenn@gmail.com</a>, or see my code on GitHub.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="mailto:noqueraa.chynaleenn@gmail.com">Email me</a><a class="btn" href="https://github.com/chinichii" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </div>
-    </div>
+  <div class="wrap cols">
+    <span class="label">Skills</span>
+    <div><h4>Design</h4><ul><li>Figma</li><li>Wireframes &amp; user flows</li><li>Responsive layouts</li><li>Material Design</li><li>Photoshop, Canva</li><li>Blender (3D)</li></ul></div>
+    <div><h4>Front-end</h4><ul><li>HTML &amp; CSS</li><li>Next.js, React, TypeScript</li><li>Flutter / Dart</li><li>Android (Java, XML)</li><li>C#, VB.NET</li></ul></div>
+    <div><h4>Back-end &amp; data</h4><ul><li>PHP, Laravel</li><li>MySQL, PostgreSQL</li><li>SQLite, SQL Server</li><li>Supabase, Neon</li><li>REST APIs</li></ul></div>
   </div>
 </section>
 
 <section id="training">
-  <div class="wrap">
-    <p class="eyebrow">Training</p>
-    <h2 class="title cond">Certificates &amp; groups</h2>
-    <div class="tl">
-      <div>
-        <h4>Certifications</h4>
-        <div class="row"><span class="y">2026</span><div><b>Developing Designs for User Experience</b><span>TESDA</span></div></div>
-        <div class="row"><span class="y">2026</span><div><b>Developing Designs for User Interface</b><span>TESDA</span></div></div>
-        <div class="row"><span class="y">2025</span><div><b>Six Sigma Principles</b><span>Certificate course</span></div></div>
-        <div class="row"><span class="y">2025</span><div><b>CompTIA IT Fundamentals (A+) Prep</b><span>Certificate course</span></div></div>
-      </div>
-      <div>
-        <h4>Volunteer</h4>
-        <div class="row"><span class="y">2025–26</span><div><b>IS Committee Member</b><span>Taguig City University</span></div></div>
-        <div class="row"><span class="y">2023–24</span><div><b>Member, RoboTCU</b><span>Robotics group, Taguig City University</span></div></div>
-      </div>
+  <div class="wrap rows">
+    <span class="label">Training</span>
+    <div>
+      <div class="row"><span class="y">2026</span><span>Developing Designs for User Experience</span><span class="o">TESDA</span></div>
+      <div class="row"><span class="y">2026</span><span>Developing Designs for User Interface</span><span class="o">TESDA</span></div>
+      <div class="row"><span class="y">2025</span><span>Six Sigma Principles</span><span class="o">Certificate</span></div>
+      <div class="row"><span class="y">2025</span><span>CompTIA IT Fundamentals (A+) Prep</span><span class="o">Certificate</span></div>
+      <div class="row"><span class="y">2025–26</span><span>IS Committee Member</span><span class="o">Taguig City University</span></div>
+      <div class="row"><span class="y">2023–24</span><span>Member, RoboTCU robotics group</span><span class="o">Taguig City University</span></div>
     </div>
   </div>
 </section>
 
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="label" style="margin-bottom:28px">Contact</p>
+    <h2 class="serif">Have a project or an opening? Let's talk.</h2>
+    <a class="mail" href="mailto:noqueraa.chynaleenn@gmail.com">noqueraa.chynaleenn@gmail.com</a>
+  </div>
+</section>
+</main>
+
 <footer>
   <div class="wrap">
-    <p class="big cond">Chynaleen <span>Noquera</span></p>
-    <span class="chip" style="margin-top:20px">UI/UX &amp; Front-End Developer</span>
-    <div class="foot">
-      <span>© <span id="yr">2026</span> Chynaleen C. Noquera · Designed and coded by hand</span>
-      <div class="fl"><a href="mailto:noqueraa.chynaleenn@gmail.com">Email</a><a href="https://github.com/chinichii" target="_blank" rel="noopener">GitHub</a><a href="#work">Work</a><a href="#top">Back to top ↑</a></div>
-    </div>
+    <span>© <span id="yr">2026</span> Chynaleen C. Noquera</span>
+    <nav><a href="https://github.com/chinichii" target="_blank" rel="noopener">GitHub</a><a href="mailto:noqueraa.chynaleenn@gmail.com">Email</a><a href="#top">Back to top ↑</a></nav>
   </div>
 </footer>
 <script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
