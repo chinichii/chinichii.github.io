@@ -1,291 +1,468 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chynaleen C. Noquera — Portfolio</title>
-<meta name="description" content="Portfolio of Chynaleen C. Noquera: web, mobile and Roblox game projects.">
+<title>Chynaleen C. Noquera · UI/UX & Front-End Developer</title>
+<meta name="description" content="Chynaleen C. Noquera is a UI/UX and front-end developer from Taguig City, Philippines. Web, Android and Flutter apps, from wireframe to working screen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f7f4ef; --surface:#ffffff; --ink:#1d1b22; --muted:#5f5a66; --line:#e4dfd6;
-  --accent:#7c4dff; --accent-soft:#efe8ff; --warm:#ff8a5b;
-  --radius:18px; --shadow:0 1px 2px rgba(20,16,30,.05),0 8px 28px rgba(20,16,30,.06);
+  --bg:#16110e; --bg2:#1d1713; --card:#231c17; --line:#3a2f28; --line2:#4b3d34;
+  --ink:#f1e8de; --mute:#a7988a; --dim:#76685c;
+  --cu:#c9733f; --cu2:#e3a477; --cu-ink:#1a120d;
+  --r:18px; --max:1180px;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#141219; --surface:#1d1a24; --ink:#f1eef6; --muted:#a9a3b4; --line:#2e2a38;
-    --accent:#a98bff; --accent-soft:#2a2340; --warm:#ff9c74; --shadow:none;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#141219; --surface:#1d1a24; --ink:#f1eef6; --muted:#a9a3b4; --line:#2e2a38;
-  --accent:#a98bff; --accent-soft:#2a2340; --warm:#ff9c74; --shadow:none;
-}
-*{box-sizing:border-box;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em;line-height:1.15}
+body{overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.cond{font-stretch:62%;font-weight:800;text-transform:uppercase;line-height:.88;letter-spacing:-.01em}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--cu2);font-weight:600}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--cu)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border:1px solid var(--line2);border-radius:999px;font-weight:600;font-size:15px;transition:.2s}
+.btn:hover{border-color:var(--cu);color:var(--cu2)}
+.btn.solid{background:var(--cu);border-color:var(--cu);color:var(--cu-ink)}
+.btn.solid:hover{background:var(--cu2);border-color:var(--cu2);color:var(--cu-ink)}
+.chip{display:inline-block;padding:5px 12px;border:1px solid var(--line2);border-radius:999px;font-size:13px;color:var(--mute)}
+section{padding:110px 0}
+h2.title{font-size:clamp(52px,8vw,104px);margin:18px 0 0}
 
 /* nav */
-nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font-family:Fraunces,serif;font-weight:700;text-decoration:none;font-size:1.15rem}
-.logo span{color:var(--accent)}
-.links{display:flex;gap:22px;align-items:center}
-.links a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}
+.top{position:sticky;top:0;z-index:50;background:rgba(22,17,14,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-weight:800;font-size:20px;font-stretch:80%}
+.logo i{color:var(--cu);font-style:normal}
+.links{display:flex;gap:30px;font-size:15px;color:var(--mute)}
 .links a:hover{color:var(--ink)}
-#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;width:36px;height:36px;cursor:pointer;font-size:1rem}
-@media (max-width:640px){.links a{display:none}}
+.status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:#6fcf7f;box-shadow:0 0 0 4px rgba(111,207,127,.15)}
 
 /* hero */
-.hero{padding:96px 0 72px}
-.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:.85rem;padding:6px 12px;border-radius:999px;margin-bottom:22px}
-.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:700}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero p{max-width:620px;color:var(--muted);font-size:1.15rem;margin-top:20px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line)}
-.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
-.stats b{display:block;font-family:Fraunces,serif;font-size:2rem}
-.stats span{color:var(--muted);font-size:.9rem}
+.hero{padding:80px 0 60px}
+.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(64px,10vw,138px);margin:22px 0 26px}
+.hero h1 .cu{color:var(--cu)}
+.hero h1 .serif{display:block;font-size:.4em;line-height:1.1;margin-top:16px;color:var(--cu2)}
+.lead{max-width:520px;color:var(--mute);font-size:18px}
+.lead b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 22px}
+.codeline{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--dim)}
+.collage{position:relative;height:520px}
+.browser{position:absolute;left:0;top:30px;width:88%;background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.browser .bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.browser .bar span{width:9px;height:9px;border-radius:50%;background:var(--line2)}
+.phone{position:absolute;width:150px;border-radius:24px;overflow:hidden;border:5px solid #0d0a08;box-shadow:0 24px 50px rgba(0,0,0,.55);background:#0d0a08}
+.phone.a{right:2%;top:170px;transform:rotate(5deg)}
+.phone.b{right:30%;top:250px;transform:rotate(-6deg)}
+.badge{position:absolute;left:-14px;bottom:0;width:128px;height:128px;border-radius:50%;background:var(--cu);color:var(--cu-ink);display:grid;place-items:center;z-index:3}
+.badge svg{position:absolute;inset:0;animation:spin 18s linear infinite}
+.badge b{font-size:30px;font-weight:800;font-stretch:70%}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.badge svg{animation:none}html{scroll-behavior:auto}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:70px}
+.stats div{padding:26px 20px 0;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-size:56px;font-stretch:62%;font-weight:800;line-height:1;color:var(--ink)}
+.stats span{font-size:14px;color:var(--mute)}
 
-/* sections */
-section{padding:72px 0}
-.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
-.head h2{font-size:clamp(1.8rem,4vw,2.6rem)}
-.head p{color:var(--muted);max-width:460px}
+/* what I do */
+.do{display:grid;grid-template-columns:260px 1fr;gap:50px}
+.do h2{font-size:64px;margin-top:16px}
+.do p.intro{color:var(--mute);margin-top:18px;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;position:relative;transition:.25s}
+.card:hover{border-color:var(--cu)}
+.card .n{position:absolute;top:24px;right:26px;font-size:13px;color:var(--dim);font-family:ui-monospace,Consolas,monospace}
+.card svg{width:34px;height:34px;stroke:var(--cu2);fill:none;stroke-width:1.6;margin-bottom:18px}
+.card h3{font-size:22px;font-weight:700;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px}
 
-/* skills */
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.skill{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
-.skill h3{font-size:1.15rem;margin-bottom:10px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:.8rem;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+/* work */
+#work{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.work-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+.work-head p{max-width:360px;color:var(--mute)}
+.proj{display:grid;grid-template-columns:1fr 1.15fr;gap:50px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
+.proj.flip .info{order:2}
+.proj .num{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--cu-ink);background:var(--cu);padding:3px 10px;border-radius:6px;margin-bottom:18px}
+.proj .meta{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.proj h3{font-size:clamp(44px,6vw,72px)}
+.proj .role{font-size:22px;color:var(--cu2);margin:10px 0 16px;display:block}
+.proj p.desc{color:var(--mute)}
+.proj ul{list-style:none;margin:18px 0}
+.proj li{position:relative;padding-left:22px;margin:6px 0;font-size:15px}
+.proj li::before{content:"—";position:absolute;left:0;color:var(--cu)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.shot{border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:var(--card)}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.thumbs img{border-radius:10px;border:1px solid var(--line);aspect-ratio:16/10;object-fit:cover;width:100%}
+.phones{display:flex;gap:14px;justify-content:center;align-items:flex-start}
+.phones img{width:100%;max-width:170px;min-width:0;flex:1;border-radius:22px;border:5px solid #0d0a08;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.phones img:nth-child(even){margin-top:36px}
+.textcard{background:var(--card);border:1px dashed var(--line2);border-radius:var(--r);padding:40px;color:var(--mute)}
+.textcard b{display:block;font-size:64px;font-stretch:62%;font-weight:800;color:var(--cu);line-height:1;margin-bottom:10px}
 
-/* filters + projects */
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filters button{font:inherit;font-size:.9rem;font-weight:500;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
-.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
-@media (max-width:400px){.grid{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow);transition:transform .2s}
-.card:hover{transform:translateY(-3px)}
-.card.feature{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
-@media (max-width:760px){.card.feature{grid-template-columns:1fr}}
-.kind{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--warm)}
-.card h3{font-size:1.4rem}
-.card p{color:var(--muted);font-size:.95rem}
-.card ul{color:var(--muted);font-size:.92rem;padding-left:18px}
-.card ul li{margin:3px 0}
-.card .chips{margin-top:auto;padding-top:6px}
-.feature-art{border-radius:14px;overflow:hidden;background:#0e0c13;aspect-ratio:5/3}
-.feature-art img{width:100%;height:100%;object-fit:cover;display:block}
-.gallery{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-@media (max-width:640px){.gallery{grid-template-columns:repeat(2,1fr)}}
-.gallery img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block;transition:transform .2s}
-.gallery a:hover img{transform:scale(1.03)}
-.phones{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.phones img{width:100%;aspect-ratio:9/18;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line);display:block;transition:transform .2s}
-.phones a:hover img{transform:translateY(-3px)}
-@media (max-width:640px){.phones{grid-template-columns:repeat(2,1fr)}}
-.hidden{display:none!important}
+/* about */
+.about{display:grid;grid-template-columns:340px 1fr;gap:60px;align-items:start}
+.idcard{background:var(--card);border:1px solid var(--line2);border-radius:22px;padding:30px;position:sticky;top:96px}
+.idcard .mono{width:84px;height:84px;border-radius:20px;background:var(--cu);color:var(--cu-ink);display:grid;place-items:center;font-size:36px;font-weight:800;font-stretch:70%;margin-bottom:24px}
+.idcard dl{display:grid;gap:14px}
+.idcard dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.idcard dd{font-size:15px}
+.about h2{font-size:clamp(52px,7vw,92px);margin:16px 0 26px}
+.about h2 .serif{color:var(--cu2)}
+.about p{color:var(--mute);margin-bottom:16px;max-width:620px}
+.about p b{color:var(--ink);font-weight:600}
+.checks{list-style:none;margin:26px 0;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:rgba(201,115,63,.16);color:var(--cu2);display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:2px}
+.course{font-size:14px;color:var(--dim);border-top:1px solid var(--line);padding-top:18px;margin-top:10px}
 
-/* contact */
-.contact{background:var(--ink);color:var(--bg);border-radius:28px;padding:56px 40px;text-align:center}
-.contact h2{font-size:clamp(1.8rem,4vw,2.8rem)}
-.contact p{opacity:.75;margin:14px auto 28px;max-width:520px}
-.contact .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
-@media (max-width:640px){.contact{padding:44px 22px}}
-footer{padding:40px 0;color:var(--muted);font-size:.85rem;text-align:center}
+/* skills bento */
+#skills{background:var(--bg2);border-top:1px solid var(--line)}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:50px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.box h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--cu2);margin-bottom:14px;font-weight:600}
+.box .chips{margin-top:0}
+.span2{grid-column:span 2}.span3{grid-column:span 3}.span4{grid-column:span 4}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.steps div{counter-increment:s;border-top:2px solid var(--line2);padding-top:14px}
+.steps div::before{content:"0" counter(s);font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--cu)}
+.steps b{display:block;margin:4px 0;font-size:16px}
+.steps span{font-size:14px;color:var(--mute)}
+.ctabox{background:var(--cu);color:var(--cu-ink);border:0;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.ctabox h3{font-size:54px}
+.ctabox p{font-size:15px}
+.ctabox .btn{background:var(--cu-ink);color:var(--ink);border-color:var(--cu-ink);align-self:flex-start}
+.ctabox .btn:hover{color:var(--cu2)}
+
+/* training */
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:50px}
+.tl h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:10px;font-weight:600}
+.row{display:grid;grid-template-columns:90px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.row .y{font-family:ui-monospace,Consolas,monospace;color:var(--cu2);font-size:14px;padding-top:2px}
+.row b{display:block;font-weight:600}
+.row span{color:var(--mute);font-size:14px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:80px 0 40px}
+footer .big{font-size:clamp(60px,12vw,170px)}
+footer .big span{color:var(--cu)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:40px;color:var(--dim);font-size:14px}
+.foot .fl{display:flex;gap:24px}
+.foot a:hover{color:var(--ink)}
+
+@media (max-width:1000px){
+  .hero .grid,.proj,.about,.do,.tl{grid-template-columns:minmax(0,1fr)}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .proj.flip .info{order:0}
+  .collage{height:460px;max-width:620px}
+  .idcard{position:static}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .span2,.span3,.span4{grid-column:span 2}
+  .links{display:none}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  section{padding:80px 0}
+  .wrap{padding:0 20px}
+  .collage{height:330px}
+  .phone{width:105px;border-width:4px;border-radius:18px}
+  .phone.a{top:110px}.phone.b{top:170px}
+  .badge{width:96px;height:96px;left:-6px}
+  .badge b{font-size:24px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bento{grid-template-columns:minmax(0,1fr)}
+  .span2,.span3,.span4{grid-column:span 1}
+  .stats div:nth-child(2){border-right:0}
+  .stats div{padding-bottom:20px}
+  .stats b{font-size:44px}
+  .cards{grid-template-columns:1fr}
+  .thumbs{grid-template-columns:repeat(2,1fr)}
+  .phones{gap:8px}
+  .phones img{border-width:3px;border-radius:14px}
+  .steps{grid-template-columns:1fr 1fr}
+  .status{display:none}
+  .textcard{padding:28px}
+}
 </style>
 </head>
 <body>
 
-<nav>
+<nav class="top">
   <div class="wrap">
-    <a class="logo" href="#top">Chynaleen<span>.</span></a>
+    <a href="#top" class="logo">Chynaleen<i>.</i></a>
     <div class="links">
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-      <button id="theme" aria-label="Toggle dark mode">◐</button>
+      <a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
     </div>
+    <span class="status">Open to work</span>
   </div>
 </nav>
 
 <header class="hero" id="top">
   <div class="wrap">
-    <span class="tag">IT Student · Developer · Game Creator</span>
-    <h1>Hi, I'm <em>Chynaleen C. Noquera</em>.<br>I build apps and games.</h1>
-    <p>I make web systems, mobile apps and Roblox games. That includes a pharmacy capstone with OCR and QR, a custom-print online store, a baby health app, and Step A Grass, a Roblox game with its own 3D assets and UI.</p>
-    <div class="cta">
-      <a class="btn primary" href="#projects">See my projects</a>
-      <a class="btn" href="https://github.com/chinichii" target="_blank" rel="noopener">GitHub</a>
+    <div class="grid">
+      <div>
+        <p class="eyebrow">UI/UX &amp; Front-End Developer</p>
+        <h1 class="cond"><span class="cu">I design</span><br>&amp; I build<span class="serif">the screens people actually use.</span></h1>
+        <p class="lead">I'm <b>Chynaleen C. Noquera</b>, an Information Systems graduate from Taguig City University. I take an app from wireframe to working screen, for the web, Android and Flutter.</p>
+        <div class="cta">
+          <a class="btn solid" href="#work">See my work ↓</a>
+          <a class="btn" href="https://github.com/chinichii" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <p class="codeline">// figma → code → shipped</p>
+      </div>
+      <div class="collage" aria-hidden="true">
+        <div class="browser">
+          <div class="bar"><span></span><span></span><span></span></div>
+          <img src="assets/hawsprint/home.webp" alt="">
+        </div>
+        <div class="phone a"><img src="assets/pharmacy/dash.webp" alt=""></div>
+        <div class="phone b"><img src="assets/babycare/vaccines.webp" alt=""></div>
+        <div class="badge">
+          <svg viewBox="0 0 128 128"><defs><path id="c" d="M64,64 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs>
+            <text font-size="11" font-weight="700" letter-spacing="2.4" fill="#1a120d"><textPath href="#c">UI/UX · FRONT-END · MOBILE · WEB ·</textPath></text></svg>
+          <b>CN</b>
+        </div>
+      </div>
     </div>
     <div class="stats">
-      <div><b>6</b><span>featured projects</span></div>
-      <div><b>1</b><span>Roblox game live</span></div>
-      <div><b>7</b><span>languages used</span></div>
+      <div><b>5</b><span>Projects built</span></div>
+      <div><b>3</b><span>Platforms: web, mobile, desktop</span></div>
+      <div><b>4</b><span>Trainings &amp; certificates</span></div>
       <div><b>60+</b><span>3D models made in Blender</span></div>
     </div>
   </div>
 </header>
 
-<section id="skills">
-  <div class="wrap">
-    <div class="head">
-      <h2>What I work with</h2>
-      <p>I've built projects with every tool listed here.</p>
+<section>
+  <div class="wrap do">
+    <div>
+      <p class="eyebrow">What I do</p>
+      <h2 class="cond">Design<br>to code</h2>
+      <p class="intro">I like owning the whole screen: how it looks, how it feels, and the data behind it.</p>
     </div>
-    <div class="skills">
-      <div class="skill"><h3>Web</h3><div class="chips"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS</span><span class="chip">Laravel</span><span class="chip">PHP</span><span class="chip">Vite</span></div></div>
-      <div class="skill"><h3>Mobile</h3><div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Java (Android)</span><span class="chip">REST APIs</span></div></div>
-      <div class="skill"><h3>Games &amp; 3D</h3><div class="chips"><span class="chip">Roblox Studio</span><span class="chip">Luau</span><span class="chip">Rojo</span><span class="chip">Blender</span><span class="chip">Python (bpy)</span></div></div>
-      <div class="skill"><h3>Data &amp; Tools</h3><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Prisma</span><span class="chip">Git</span><span class="chip">Postman</span></div></div>
+    <div class="cards">
+      <div class="card"><span class="n">01</span>
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+        <h3>UI/UX Design</h3><p>Wireframes, user flows and prototypes in Figma, with clear hierarchy and readable type.</p></div>
+      <div class="card"><span class="n">02</span>
+        <svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>
+        <h3>Front-End Web</h3><p>Responsive pages that work on a phone as well as on a laptop.</p></div>
+      <div class="card"><span class="n">03</span>
+        <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+        <h3>Mobile Apps</h3><p>Android apps in Java with XML layouts, and cross-platform apps in Flutter.</p></div>
+      <div class="card"><span class="n">04</span>
+        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+        <h3>Back-End &amp; Data</h3><p>MySQL, PostgreSQL and SQLite databases, and the APIs that connect them to the screens.</p></div>
     </div>
   </div>
 </section>
 
-<section id="projects">
+<section id="work">
   <div class="wrap">
-    <div class="head">
-      <h2>Projects</h2>
-      <div class="filters" role="group" aria-label="Filter projects">
-        <button data-f="all" aria-pressed="true">All</button>
-        <button data-f="web" aria-pressed="false">Web &amp; Mobile</button>
-        <button data-f="game" aria-pressed="false">Games &amp; 3D</button>
-      </div>
+    <div class="work-head">
+      <div><p class="eyebrow">Portfolio</p><h2 class="title cond">Selected work</h2></div>
+      <p>Five projects from school and freelance work, shown with screens from the actual builds.</p>
     </div>
 
-    <div class="grid">
-
-      <article class="card feature" data-k="game">
-        <div>
-          <span class="kind">Roblox · Simulator</span>
-          <h3>Step A Grass</h3>
-          <p>A creature-collecting game: walk through tall grass to find wild pets, battle guardian bosses, and survive rotating weather events.</p>
-          <ul>
-            <li>Dozens of pets, all modeled with my own Blender generator scripts</li>
-            <li>Server-driven random weather (Night, Blizzard, Cotton Candy, Toxic Rain, Voidstorm), each with its own pets</li>
-            <li>Guardian boss fights like the Crystalheart Colossus and Verdantus</li>
-            <li>Stomp Pass, store, trading, quests, daily rewards, rebirths and data saving</li>
-            <li>Custom square-stud UI kit and hand-drawn game icons</li>
-          </ul>
-          <div class="chips"><span class="chip">Luau</span><span class="chip">Roblox Studio</span><span class="chip">Blender</span><span class="chip">DataStores</span><span class="chip">UI Design</span></div>
-        </div>
-        <div class="feature-art"><img src="assets/sag/colossus.webp" alt="Step A Grass: Crystalheart Colossus boss arena with glowing pink and blue grass" loading="lazy"></div>
-        <div class="gallery">
-          <a href="assets/sag/wild-pet.webp" target="_blank"><img src="assets/sag/wild-pet.webp" alt="A wild pet appears in the tall grass" loading="lazy"></a>
-          <a href="assets/sag/blizzard.webp" target="_blank"><img src="assets/sag/blizzard.webp" alt="Blizzard weather event banner" loading="lazy"></a>
-          <a href="assets/sag/cotton-candy.webp" target="_blank"><img src="assets/sag/cotton-candy.webp" alt="Cotton Candy Shower weather event" loading="lazy"></a>
-          <a href="assets/sag/stomp-pass.webp" target="_blank"><img src="assets/sag/stomp-pass.webp" alt="Stomp Pass reward track" loading="lazy"></a>
-          <a href="assets/sag/store.webp" target="_blank"><img src="assets/sag/store.webp" alt="In-game store with boosts" loading="lazy"></a>
-          <a href="assets/skill-icons.webp" target="_blank"><img src="assets/skill-icons.webp" alt="Hand-drawn skill and element icons" loading="lazy"></a>
-        </div>
-      </article>
-
-      <article class="card feature" data-k="web">
-        <div>
-          <span class="kind">Mobile · Healthcare · Group Project</span>
-          <h3>BabyCare: Your Baby's Companion</h3>
-          <p>An Android app that helps parents manage their baby's health in one place. Built with my group for CC 109 Mobile Programming.</p>
-          <ul>
-            <li>Baby profiles, with more than one baby per account</li>
-            <li>Vaccination and feeding schedules with automatic reminders</li>
-            <li>Feeding history, vitamin intake and medical records</li>
-            <li>Map of pediatric clinics within 5 km, with walking, biking and driving travel times</li>
-          </ul>
-          <div class="chips"><span class="chip">Java</span><span class="chip">Android Studio</span><span class="chip">Maps &amp; Location</span><span class="chip">Notifications</span></div>
-        </div>
-        <div class="phones">
-          <a href="assets/babycare/profiles.webp" target="_blank"><img src="assets/babycare/profiles.webp" alt="BabyCare baby profiles screen" loading="lazy"></a>
-          <a href="assets/babycare/vaccines.webp" target="_blank"><img src="assets/babycare/vaccines.webp" alt="BabyCare vaccine schedule with reminders" loading="lazy"></a>
-          <a href="assets/babycare/clinics.webp" target="_blank"><img src="assets/babycare/clinics.webp" alt="BabyCare map of nearby pediatric clinics with navigation" loading="lazy"></a>
-          <a href="assets/babycare/feeding.webp" target="_blank"><img src="assets/babycare/feeding.webp" alt="BabyCare feeding history screen" loading="lazy"></a>
-        </div>
-      </article>
-
-      <article class="card" data-k="web">
-        <span class="kind">Capstone · Web + Mobile</span>
-        <h3>Pharmacy Prescription &amp; Dispensing System</h3>
-        <p>A system that manages prescriptions from the doctor's order to the moment the medicine is dispensed, across more than one pharmacy.</p>
-        <ul>
-          <li>Reads prescriptions with OCR scanning, and pharmacists can correct the result</li>
-          <li>QR tokens for prescription lookup and dispensing</li>
-          <li>Stock batches, dispense alerts and medication adherence tracking</li>
-          <li>Senior citizen discounts, requests between pharmacies, PDF reports</li>
-          <li>Flutter mobile app that connects to the same API</li>
-        </ul>
-        <div class="chips"><span class="chip">Laravel 13</span><span class="chip">PHP 8.3</span><span class="chip">Flutter</span><span class="chip">REST API</span><span class="chip">DomPDF</span></div>
-      </article>
-
-      <article class="card" data-k="web">
-        <span class="kind">Web · E-commerce</span>
-        <h3>Haw's Print: Custom Gifts Store</h3>
-        <p>An online store where customers design their own print products and order them, plus an admin panel for running the shop.</p>
+    <article class="proj">
+      <div class="info">
+        <span class="num">01</span>
+        <p class="meta">Web app · E-commerce · 2026</p>
+        <h3 class="cond">Haw's Print</h3>
+        <span class="role serif">Front-end &amp; back-end developer, UI designer</span>
+        <p class="desc">An online store for custom gifts. Customers design their own print products in the browser, then order them.</p>
         <ul>
           <li>Product designer for text and images, with live preview</li>
-          <li>Cart, checkout, GCash payment upload, order tracking</li>
-          <li>Admin side: orders, payment checks, inventory, sales reports</li>
-          <li>Bulk shipping tool and customer chat with FAQs</li>
+          <li>Cart, checkout, GCash payment upload and order tracking</li>
+          <li>Admin side for orders, payment checks, stock and sales reports</li>
         </ul>
-        <div class="chips"><span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Tailwind v4</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">Auth.js</span></div>
-      </article>
+        <div class="chips"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Tailwind</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">Vercel</span></div>
+      </div>
+      <div>
+        <div class="shot"><img src="assets/hawsprint/studio.webp" alt="Haw's Print design studio with a tote bag being customized" loading="lazy"></div>
+        <div class="thumbs">
+          <img src="assets/hawsprint/home.webp" alt="Haw's Print home page" loading="lazy">
+          <img src="assets/hawsprint/products.webp" alt="Haw's Print product list" loading="lazy">
+          <img src="assets/hawsprint/detail.webp" alt="Haw's Print product page" loading="lazy">
+          <img src="assets/hawsprint/studio.webp" alt="Haw's Print design studio" loading="lazy">
+        </div>
+      </div>
+    </article>
 
-      <article class="card" data-k="game">
-        <span class="kind">3D Art · Pipeline</span>
-        <h3>Blender Asset Pipeline</h3>
-        <p>Python scripts that generate the game-ready models for Step A Grass (pets, guardians, crystals, fences, shops) and export them as FBX for Roblox, kept under triangle limits.</p>
-        <div class="chips"><span class="chip">Blender</span><span class="chip">Python (bpy)</span><span class="chip">FBX</span><span class="chip">Low-poly</span></div>
-      </article>
+    <article class="proj flip">
+      <div class="info">
+        <span class="num">02</span>
+        <p class="meta">Capstone · Web + Mobile · 2026</p>
+        <h3 class="cond">Care About Us Pharmacy</h3>
+        <span class="role serif">UI/UX &amp; mobile developer, database collaborator</span>
+        <p class="desc">A pharmacy system that follows a prescription from the doctor's order to the moment the medicine is dispensed.</p>
+        <ul>
+          <li>Reads prescriptions with OCR, and the pharmacist can correct the result</li>
+          <li>QR codes for looking up and dispensing prescriptions</li>
+          <li>Stock batches, dispense alerts and PDF reports</li>
+          <li>Flutter app connected to the same Laravel API</li>
+        </ul>
+        <div class="chips"><span class="chip">Flutter</span><span class="chip">Laravel</span><span class="chip">PHP</span><span class="chip">MySQL</span><span class="chip">REST API</span></div>
+      </div>
+      <div class="phones">
+        <img src="assets/pharmacy/login.webp" alt="Pharmacy app sign-in screen" loading="lazy">
+        <img src="assets/pharmacy/dash.webp" alt="Pharmacy app dashboard" loading="lazy">
+        <img src="assets/pharmacy/patients.webp" alt="Pharmacy app patient list, names blurred" loading="lazy">
+      </div>
+    </article>
 
-      <article class="card" data-k="web">
-        <span class="kind">Web · Practice</span>
-        <h3>React + Vite Starter</h3>
-        <p>My first React project, where I learned components, state and the Vite build process.</p>
-        <div class="chips"><span class="chip">React</span><span class="chip">Vite</span><span class="chip">JavaScript</span></div>
-      </article>
+    <article class="proj">
+      <div class="info">
+        <span class="num">03</span>
+        <p class="meta">Android app · Group project · 2025</p>
+        <h3 class="cond">BabyCare</h3>
+        <span class="role serif">UI/UX &amp; mobile front-end developer</span>
+        <p class="desc">An Android app that helps parents keep track of their baby's health in one place.</p>
+        <ul>
+          <li>Baby profiles, with more than one baby per account</li>
+          <li>Feeding timer and vaccination schedules with reminders</li>
+          <li>Map of pediatric clinics within 5 km, with travel times</li>
+        </ul>
+        <div class="chips"><span class="chip">Android Studio</span><span class="chip">Java</span><span class="chip">XML</span><span class="chip">PHP</span><span class="chip">MySQL</span></div>
+      </div>
+      <div class="phones">
+        <img src="assets/babycare/profiles.webp" alt="BabyCare baby profiles" loading="lazy">
+        <img src="assets/babycare/vaccines.webp" alt="BabyCare vaccine schedule" loading="lazy">
+        <img src="assets/babycare/feeding.webp" alt="BabyCare feeding log" loading="lazy">
+        <img src="assets/babycare/clinics.webp" alt="BabyCare nearby clinics" loading="lazy">
+      </div>
+    </article>
 
+    <article class="proj flip">
+      <div class="info">
+        <span class="num">04</span>
+        <p class="meta">Roblox game · 2026</p>
+        <h3 class="cond">Step A Grass</h3>
+        <span class="role serif">Game designer, 3D artist &amp; UI</span>
+        <p class="desc">A creature-collecting game. Players walk through tall grass to find wild pets, fight guardian bosses and survive weather events.</p>
+        <ul>
+          <li>Dozens of pets, all modeled in Blender</li>
+          <li>Designed the store, game passes and skill icons</li>
+          <li>Boss arenas and rotating weather events</li>
+        </ul>
+        <div class="chips"><span class="chip">Roblox Studio</span><span class="chip">Luau</span><span class="chip">Blender</span></div>
+      </div>
+      <div>
+        <div class="shot"><img src="assets/sag/colossus.webp" alt="Step A Grass boss arena with glowing grass" loading="lazy"></div>
+        <div class="thumbs">
+          <img src="assets/sag/wild-pet.webp" alt="A wild pet appears in the tall grass" loading="lazy">
+          <img src="assets/sag/blizzard.webp" alt="Blizzard weather event" loading="lazy">
+          <img src="assets/sag/stomp-pass.webp" alt="Stomp game pass" loading="lazy">
+          <img src="assets/skill-icons.webp" alt="Skill icons" loading="lazy">
+        </div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="info">
+        <span class="num">05</span>
+        <p class="meta">CMS website · 2026</p>
+        <h3 class="cond">Modern Bean</h3>
+        <span class="role serif">Front-end &amp; content architecture</span>
+        <p class="desc">A coffee shop website built on Joomla. I planned the page structure and menus, then styled the front end.</p>
+        <div class="chips"><span class="chip">Joomla</span><span class="chip">PHP</span><span class="chip">CSS</span></div>
+      </div>
+      <div class="textcard"><b>CMS</b>This one was about structure: content types, menus, and a layout the owner can update without touching code.</div>
+    </article>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <aside class="idcard">
+      <div class="mono">CN.</div>
+      <dl>
+        <div><dt>Degree</dt><dd>BS Information Systems</dd></div>
+        <div><dt>School</dt><dd>Taguig City University</dd></div>
+        <div><dt>Based in</dt><dd>Taguig City, Philippines</dd></div>
+        <div><dt>Focus</dt><dd>UI/UX, front-end web &amp; mobile</dd></div>
+      </dl>
+    </aside>
+    <div>
+      <p class="eyebrow">About me</p>
+      <h2 class="cond">Hi, I'm <span class="serif">Chynaleen.</span></h2>
+      <p>I started with layouts and colors, then wanted to know how the screens actually work. Now I do both. <b>I design in Figma, then build the same screens in code</b>, so what ships matches what was planned.</p>
+      <p>Most of my projects began as school requirements and turned into things people can use: a pharmacy system, a baby care app, a print shop store. I care about the small stuff, like spacing, labels, and what a screen shows when the list is empty.</p>
+      <ul class="checks">
+        <li>TESDA-trained in UI and UX design (2026)</li>
+        <li>Built for web, Android, Flutter and desktop</li>
+        <li>Comfortable with both design and databases</li>
+      </ul>
+      <p class="course">Coursework: Systems Analysis &amp; Design · Web &amp; Mobile App Development · Human-Computer Interaction · Database Management · Software Engineering</p>
     </div>
   </div>
 </section>
 
-<section id="contact">
+<section id="skills">
   <div class="wrap">
-    <div class="contact">
-      <h2>Let's build something.</h2>
-      <p>I'm open to internships, freelance work and team projects in web, mobile or game development.</p>
-      <a class="btn" href="https://github.com/chinichii" target="_blank" rel="noopener">Find me on GitHub →</a>
+    <p class="eyebrow">Skills</p>
+    <h2 class="title cond">My toolkit</h2>
+    <div class="bento">
+      <div class="box span3"><h4>UI/UX design</h4><div class="chips"><span class="chip">Figma</span><span class="chip">Canva</span><span class="chip">Wireframing</span><span class="chip">User flows</span><span class="chip">Responsive design</span><span class="chip">Visual hierarchy</span><span class="chip">Material Design</span><span class="chip">Color &amp; typography</span></div></div>
+      <div class="box span3"><h4>Front-end</h4><div class="chips"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Flutter / Dart</span><span class="chip">Android XML</span><span class="chip">PHP</span><span class="chip">Joomla</span></div></div>
+      <div class="box span2"><h4>Desktop</h4><div class="chips"><span class="chip">C# WinForms</span><span class="chip">VB.NET</span><span class="chip">Java</span></div></div>
+      <div class="box span2"><h4>Databases</h4><div class="chips"><span class="chip">MySQL</span><span class="chip">Supabase</span><span class="chip">Neon</span><span class="chip">SQLite</span><span class="chip">SQL Server</span></div></div>
+      <div class="box span2"><h4>Design &amp; AI tools</h4><div class="chips"><span class="chip">Photoshop</span><span class="chip">ChatGPT / Gemini</span><span class="chip">AI images</span><span class="chip">Icon design</span><span class="chip">Video editing</span></div></div>
+      <div class="box span4"><h4>How I work</h4>
+        <div class="steps">
+          <div><b>Understand</b><span>Who uses it, and what they need to get done</span></div>
+          <div><b>Wireframe</b><span>Flows and layouts in Figma before any code</span></div>
+          <div><b>Build</b><span>Turn the design into working screens</span></div>
+          <div><b>Test &amp; fix</b><span>Try it on real devices, then clean it up</span></div>
+        </div>
+      </div>
+      <div class="box span2 ctabox" id="contact">
+        <h3 class="cond">Let's work together.</h3>
+        <p>Have a project or an opening? See my code and projects on GitHub.</p>
+        <a class="btn" href="https://github.com/chinichii" target="_blank" rel="noopener">Visit my GitHub ↗</a>
+      </div>
     </div>
   </div>
 </section>
 
-<footer>© <span id="yr"></span> Chynaleen C. Noquera</footer>
+<section id="training">
+  <div class="wrap">
+    <p class="eyebrow">Training</p>
+    <h2 class="title cond">Certificates &amp; groups</h2>
+    <div class="tl">
+      <div>
+        <h4>Certifications</h4>
+        <div class="row"><span class="y">2026</span><div><b>Developing Designs for User Experience</b><span>TESDA</span></div></div>
+        <div class="row"><span class="y">2026</span><div><b>Developing Designs for User Interface</b><span>TESDA</span></div></div>
+        <div class="row"><span class="y">2025</span><div><b>Six Sigma Principles</b><span>Certificate course</span></div></div>
+        <div class="row"><span class="y">2025</span><div><b>CompTIA IT Fundamentals (A+) Prep</b><span>Certificate course</span></div></div>
+      </div>
+      <div>
+        <h4>Volunteer</h4>
+        <div class="row"><span class="y">2025–26</span><div><b>IS Committee Member</b><span>Taguig City University</span></div></div>
+        <div class="row"><span class="y">2023–24</span><div><b>Member, RoboTCU</b><span>Robotics group, Taguig City University</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<script>
-document.getElementById('yr').textContent = new Date().getFullYear();
-// project filter
-const btns = document.querySelectorAll('.filters button');
-btns.forEach(b => b.addEventListener('click', () => {
-  btns.forEach(x => x.setAttribute('aria-pressed', x === b));
-  document.querySelectorAll('.card').forEach(c =>
-    c.classList.toggle('hidden', b.dataset.f !== 'all' && c.dataset.k !== b.dataset.f));
-}));
-// theme toggle
-const root = document.documentElement;
-try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
-document.getElementById('theme').addEventListener('click', () => {
-  const dark = root.dataset.theme ? root.dataset.theme === 'dark'
-    : matchMedia('(prefers-color-scheme: dark)').matches;
-  root.dataset.theme = dark ? 'light' : 'dark';
-  try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
-});
-</script>
+<footer>
+  <div class="wrap">
+    <p class="big cond">Chynaleen <span>Noquera</span></p>
+    <span class="chip" style="margin-top:20px">UI/UX &amp; Front-End Developer</span>
+    <div class="foot">
+      <span>© <span id="yr">2026</span> Chynaleen C. Noquera · Designed and coded by hand</span>
+      <div class="fl"><a href="https://github.com/chinichii" target="_blank" rel="noopener">GitHub</a><a href="#work">Work</a><a href="#top">Back to top ↑</a></div>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
 </body>
 </html>
