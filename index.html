@@ -59,6 +59,41 @@ section{padding:120px 0;border-top:1px solid var(--line)}
 .avail{display:inline-flex;align-items:center;gap:8px}
 .avail::before{content:"";width:7px;height:7px;border-radius:50%;background:#4f9a5d}
 
+/* showcase */
+.show{display:grid;grid-template-columns:2.3fr .8fr .8fr 1.5fr;gap:22px;align-items:end;margin-top:80px}
+.win{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 24px 50px -24px var(--shade)}
+.win .bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.ph{border-radius:20px;border:4px solid var(--bezel);box-shadow:0 24px 50px -20px var(--shade)}
+.ph.up{margin-bottom:46px}
+.duo{display:grid;gap:22px}
+.duo img{border-radius:8px;box-shadow:0 18px 40px -20px var(--shade)}
+.cap{display:flex;justify-content:space-between;gap:20px;margin-top:18px;font-size:13px;color:var(--mute)}
+
+/* marquee */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:22px 0;margin-top:90px}
+.ticker div{display:flex;gap:48px;width:max-content;animation:tick 40s linear infinite;font-family:"Instrument Serif",serif;font-size:30px;white-space:nowrap}
+.ticker span{display:inline-flex;align-items:center;gap:48px}
+.ticker span::after{content:"✦";font-size:14px;color:var(--accent)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* services */
+.svc{display:grid;grid-template-columns:200px repeat(4,minmax(0,1fr));gap:40px}
+.svc svg,.cols svg{width:28px;height:28px;fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px}
+.svc h3{font-size:17px;font-weight:500;margin-bottom:6px}
+.svc p{font-size:15px;color:var(--mute)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:200px repeat(4,minmax(0,1fr));gap:40px;margin-top:80px;padding-top:40px;border-top:1px solid var(--line)}
+.stats b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:64px;line-height:1}
+.stats span{font-size:14px;color:var(--mute)}
+
+/* mosaic */
+.mosaic{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:16px;margin-top:64px;height:440px}
+.mosaic img{width:100%;height:100%;min-height:0;min-width:0;object-fit:cover;border-radius:6px}
+.mosaic img:first-child{grid-row:span 2}
+.mosaic .ph2{object-position:left top}
+
 /* work */
 .proj{padding:72px 0;border-top:1px solid var(--line)}
 .proj:first-of-type{border-top:0;padding-top:0}
@@ -105,12 +140,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer nav{display:flex;gap:22px}
 footer a:hover{color:var(--ink)}
 
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker div{animation:none}}
 @media (max-width:900px){
   .sec-head,.proj-head,.about,.rows,.hero-foot{grid-template-columns:minmax(0,1fr);gap:20px}
   .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cols>.label{grid-column:1/-1}
   .stage{padding:28px}
+  .show{grid-template-columns:1.6fr .6fr .6fr}
+  .show .duo{display:none}
+  .svc,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc>.label,.stats>.label{grid-column:1/-1}
+  .mosaic{height:340px}
   .top nav{display:none}
 }
 @media (max-width:600px){
@@ -124,6 +164,17 @@ footer a:hover{color:var(--ink)}
   .phones{gap:10px}
   .phones img{border-width:3px;border-radius:14px}
   .cols{grid-template-columns:minmax(0,1fr)}
+  .show{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:48px}
+  .show .win{grid-column:1/-1}
+  .ph.up{margin-bottom:0}
+  .ph{border-width:3px;border-radius:14px}
+  .ticker{margin-top:60px}.ticker div{font-size:22px}
+  .svc{grid-template-columns:minmax(0,1fr)}
+  .stats b{font-size:48px}
+  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto}
+  .mosaic img:first-child{grid-row:auto;grid-column:1/-1;aspect-ratio:16/9}
+  .mosaic img{aspect-ratio:4/3}
+  .cap span:last-child{display:none}
   .row{grid-template-columns:72px 1fr;gap:12px}
   .row .o{grid-column:2}
   .about .body p:first-child{font-size:25px}
@@ -154,8 +205,38 @@ footer a:hover{color:var(--ink)}
       <p>I'm <b>Chynaleen C. Noquera</b>, an Information Systems graduate from Taguig City University. I work on web, Android and Flutter apps, from the first wireframe to the working screen.</p>
       <span class="avail label">Open to work</span>
     </div>
+    <div class="show" aria-hidden="true">
+      <figure class="win"><div class="bar"><i></i><i></i><i></i></div><img src="assets/hawsprint/home.webp" alt=""></figure>
+      <img class="ph up" src="assets/pharmacy/qr-check.webp" alt="">
+      <img class="ph" src="assets/babycare/vaccines.webp" alt="">
+      <div class="duo"><img src="assets/sag/wild-pet.webp" alt=""><img src="assets/sag/stomp-pass.webp" alt=""></div>
+    </div>
+    <div class="cap"><span>Screens from Haw's Print, Care About Us Pharmacy, BabyCare and Step A Grass</span><a class="link" href="#work">See the work ↓</a></div>
   </div>
+  <div class="ticker" aria-hidden="true"><div>
+    <span>UI/UX design</span><span>Front-end web</span><span>Android apps</span><span>Flutter</span><span>Databases &amp; APIs</span><span>3D in Blender</span>
+    <span>UI/UX design</span><span>Front-end web</span><span>Android apps</span><span>Flutter</span><span>Databases &amp; APIs</span><span>3D in Blender</span>
+  </div></div>
 </div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="svc">
+      <span class="label">What I do</span>
+      <div><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg><h3>UI/UX design</h3><p>Wireframes, user flows and prototypes in Figma.</p></div>
+      <div><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><h3>Front-end web</h3><p>Responsive pages that work on a phone and a laptop.</p></div>
+      <div><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><h3>Mobile apps</h3><p>Android in Java and XML, and cross-platform Flutter.</p></div>
+      <div><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><h3>Back-end &amp; data</h3><p>MySQL and PostgreSQL databases, and the APIs behind the screens.</p></div>
+    </div>
+    <div class="stats">
+      <span class="label">In numbers</span>
+      <div><b>4</b><span>Projects built</span></div>
+      <div><b>3</b><span>Platforms: web, mobile, desktop</span></div>
+      <div><b>4</b><span>Trainings &amp; certificates</span></div>
+      <div><b>60+</b><span>3D models made in Blender</span></div>
+    </div>
+  </div>
+</section>
 
 <section id="work">
   <div class="wrap">
@@ -191,8 +272,8 @@ footer a:hover{color:var(--ink)}
       </div>
       <div class="stage phones">
         <img src="assets/pharmacy/login.webp" alt="Pharmacy app sign-in screen" loading="lazy">
-        <img src="assets/pharmacy/dash.webp" alt="Pharmacy app dashboard" loading="lazy">
         <img src="assets/pharmacy/qr-check.webp" alt="Over-dispensing check blocking a scanned prescription" loading="lazy">
+        <img src="assets/pharmacy/records.webp" alt="QR and OCR scan records with filters" loading="lazy">
       </div>
     </article>
 
@@ -248,14 +329,23 @@ footer a:hover{color:var(--ink)}
       <div><dt>Focus</dt><dd>UI/UX, front-end web &amp; mobile</dd></div>
     </dl>
   </div>
+  <div class="wrap">
+    <div class="mosaic">
+      <img src="assets/hawsprint/products.webp" class="ph2" alt="Haw's Print product grid" loading="lazy">
+      <img src="assets/babycare/clinics.webp" class="ph2" alt="BabyCare clinic map" loading="lazy">
+      <img src="assets/sag/blizzard.webp" alt="Step A Grass blizzard event" loading="lazy">
+      <img src="assets/pharmacy/login.webp" class="ph2" alt="Care About Us Pharmacy sign-in" loading="lazy">
+      <img src="assets/hawsprint/detail.webp" class="ph2" alt="Haw's Print product page" loading="lazy">
+    </div>
+  </div>
 </section>
 
 <section id="skills">
   <div class="wrap cols">
     <span class="label">Skills</span>
-    <div><h4>Design</h4><ul><li>Figma</li><li>Wireframes &amp; user flows</li><li>Responsive layouts</li><li>Material Design</li><li>Photoshop, Canva</li><li>Blender (3D)</li></ul></div>
-    <div><h4>Front-end</h4><ul><li>HTML &amp; CSS</li><li>Next.js, React, TypeScript</li><li>Flutter / Dart</li><li>Android (Java, XML)</li><li>C#, VB.NET</li></ul></div>
-    <div><h4>Back-end &amp; data</h4><ul><li>PHP, Laravel</li><li>MySQL, PostgreSQL</li><li>SQLite, SQL Server</li><li>Supabase, Neon</li><li>REST APIs</li></ul></div>
+    <div><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg><h4>Design</h4><ul><li>Figma</li><li>Wireframes &amp; user flows</li><li>Responsive layouts</li><li>Material Design</li><li>Photoshop, Canva</li><li>Blender (3D)</li></ul></div>
+    <div><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><h4>Front-end</h4><ul><li>HTML &amp; CSS</li><li>Next.js, React, TypeScript</li><li>Flutter / Dart</li><li>Android (Java, XML)</li><li>C#, VB.NET</li></ul></div>
+    <div><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></svg><h4>Back-end &amp; data</h4><ul><li>PHP, Laravel</li><li>MySQL, PostgreSQL</li><li>SQLite, SQL Server</li><li>Supabase, Neon</li><li>REST APIs</li></ul></div>
   </div>
 </section>
 
