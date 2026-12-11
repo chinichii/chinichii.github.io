@@ -11,18 +11,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#faf8f5; --surface:#ffffff; --sunk:#f1ede7; --ink:#1a1714; --text:#3d3832; --mute:#6b635a; --line:#e6e0d7;
-  --accent:#b4532a; --accent-ink:#ffffff; --tint:#f6e7df; --ok:#2f8a4c;
-  --shade:0 1px 2px rgba(30,20,10,.05),0 12px 32px -12px rgba(30,20,10,.18);
-  --navbg:rgba(250,248,245,.85); --bezel:#1a1714;
+  --bg:#f7f7f8; --surface:#ffffff; --sunk:#f0f0f3; --ink:#111114; --text:#3f3f46; --mute:#5f5f69; --line:#e4e4e9;
+  --accent:#4f46e5; --accent-ink:#ffffff; --tint:#eef0ff; --ok:#16a34a; --cta:#4338ca;
+  --shade:0 1px 2px rgba(17,17,20,.05),0 12px 32px -12px rgba(17,17,20,.18);
+  --navbg:rgba(247,247,248,.85); --bezel:#111114;
   --r-sm:8px; --r:14px; --r-lg:20px; --max:1200px;
   color-scheme:light;
 }
 [data-theme=dark]{
-  --bg:#121010; --surface:#1b1816; --sunk:#171412; --ink:#f3eee8; --text:#d3ccc3; --mute:#a0978d; --line:#2c2724;
-  --accent:#e58a5e; --accent-ink:#1a1210; --tint:#2e1f18; --ok:#5cc27e;
+  --bg:#0d0d10; --surface:#16161b; --sunk:#121216; --ink:#f4f4f6; --text:#d4d4da; --mute:#a1a1ab; --line:#27272e;
+  --accent:#8b8cf8; --accent-ink:#0d0d10; --tint:#1f2040; --ok:#4ade80; --cta:#4338ca;
   --shade:0 1px 2px rgba(0,0,0,.3),0 16px 36px -14px rgba(0,0,0,.7);
-  --navbg:rgba(18,16,16,.85); --bezel:#000;
+  --navbg:rgba(13,13,16,.85); --bezel:#000;
   color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -66,8 +66,8 @@ h1,h2,h3,h4{font-family:"Plus Jakarta Sans",Inter,sans-serif;color:var(--ink);le
 .top .btn{height:40px;padding:0 18px;font-size:14px}
 
 /* hero */
-.hero{padding:96px 0 0}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px;align-items:end}
+.hero{padding:80px 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:64px;align-items:center}
 .hero h1{font-size:clamp(40px,5.2vw,64px);line-height:1.08;font-weight:800;letter-spacing:-.035em;margin-top:18px}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero .lead{max-width:34em}
@@ -128,7 +128,7 @@ section{padding:112px 0}
 .proj .desc{font-size:16px;color:var(--text)}
 .checks{list-style:none;margin-top:18px;display:grid;gap:10px}
 .checks li{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:15px;color:var(--text);line-height:1.5}
-.checks li::before{content:"";width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b4532a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.checks li::before{content:"";width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--cta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .tags span{font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px;background:var(--sunk);border:1px solid var(--line);color:var(--text)}
 .proj .btn{margin-top:24px;height:42px;font-size:14px}
@@ -149,10 +149,6 @@ section{padding:112px 0}
 .facts div+div{border-top:1px solid var(--line)}
 .facts dt{font-size:13px;color:var(--mute)}
 .facts dd{font-size:16px;font-weight:500;color:var(--ink);margin-top:2px}
-.mosaic{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:16px;margin-top:56px;height:440px}
-.mosaic img{width:100%;height:100%;min-height:0;min-width:0;object-fit:cover;border-radius:var(--r);border:1px solid var(--line)}
-.mosaic img:first-child{grid-row:span 2}
-.mosaic .ph2{object-position:left top}
 
 /* skills */
 .skill ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
@@ -167,13 +163,17 @@ section{padding:112px 0}
 .row .o{font-size:13px;font-weight:500;padding:4px 12px;border-radius:999px;background:var(--sunk);color:var(--mute);white-space:nowrap}
 
 /* contact */
-.contact-card{background:var(--ink);color:var(--bg);border-radius:28px;padding:72px 64px;display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:40px;align-items:end}
-.contact-card h2{color:var(--bg);font-size:clamp(30px,3.6vw,44px);line-height:1.12;font-weight:800;margin-top:12px}
-.contact-card p{margin-top:14px;color:color-mix(in srgb,var(--bg) 70%,var(--ink));max-width:34em}
-.contact-card .eyebrow{color:var(--accent)}
-.contact-card .btn-primary{background:var(--accent);color:var(--accent-ink)}
-.contact-card .btn-primary:hover{background:var(--bg);color:var(--ink)}
-.contact-card .mail{display:block;margin-top:12px;font-size:14px;color:color-mix(in srgb,var(--bg) 70%,var(--ink));text-align:center}
+.contact-card{background:var(--cta);color:#fff;border-radius:28px;padding:72px 64px;display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:40px;align-items:end}
+.contact-card h2{color:#fff;font-size:clamp(30px,3.6vw,44px);line-height:1.12;font-weight:800;margin-top:12px}
+.contact-card p{margin-top:14px;color:rgba(255,255,255,.8);max-width:34em}
+.contact-card .eyebrow{color:rgba(255,255,255,.75)}
+.contact-card .btn-primary{background:#fff;color:#111114}
+.contact-card .btn-primary:hover{background:#111114;color:#fff}
+.contact-card .mail{display:block;margin-top:12px;font-size:14px;color:rgba(255,255,255,.8);text-align:center}
+.me{position:relative;justify-self:end;width:100%;max-width:400px}
+.me img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:24px;box-shadow:var(--shade)}
+.me figcaption{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;box-shadow:var(--shade)}
+.me figcaption::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
 footer{padding:32px 0 48px;font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer nav{display:flex;gap:24px}
@@ -190,8 +190,8 @@ footer a:hover{color:var(--ink)}
   .show .duo{display:none}
   .proj{padding:32px}
   .stage{padding:24px}
-  .mosaic{height:340px}
-  .top nav{display:none}
+    .top nav{display:none}
+  .me{justify-self:start;max-width:300px}
 }
 @media (max-width:640px){
   .wrap{padding:0 20px}
@@ -219,10 +219,7 @@ footer a:hover{color:var(--ink)}
   .phones{gap:10px;flex-wrap:wrap}
   .phones img:nth-last-child(4),.phones img:nth-last-child(4)~img{flex:0 0 calc(50% - 5px)}
   .phones img{border-width:3px;border-radius:14px}
-  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto}
-  .mosaic img:first-child{grid-row:auto;grid-column:1/-1;aspect-ratio:16/9}
-  .mosaic img{aspect-ratio:4/3}
-  .row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:16px 20px}
+        .row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:16px 20px}
   .row .y{grid-column:1/-1}
   .contact-card{padding:40px 24px;border-radius:22px}
   .contact-card .btn{width:100%}
@@ -252,15 +249,13 @@ footer a:hover{color:var(--ink)}
       <div>
         <span class="eyebrow">UI/UX &amp; Front-End Developer</span>
         <h1>I design screens in Figma, then <em>build them</em> in code.</h1>
-      </div>
-      <div>
-        <p class="lead">I'm <b>Chynaleen C. Noquera</b>, an Information Systems graduate from Taguig City University. I work on web, Android and Flutter apps, from the first wireframe to the working screen.</p>
+        <p class="lead" style="margin-top:24px">I'm <b>Chynaleen C. Noquera</b>, an Information Systems graduate from Taguig City University. I work on web, Android and Flutter apps, from the first wireframe to the working screen.</p>
         <div class="cta">
           <a class="btn btn-primary" href="#work">See my work <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
           <a class="btn btn-ghost" href="mailto:noqueraa.chynaleenn@gmail.com">Email me</a>
         </div>
-        <span class="avail">Open to work</span>
       </div>
+      <figure class="me"><img src="assets/me.webp" alt="Portrait of Chynaleen C. Noquera" width="640" height="800"><figcaption>Open to work</figcaption></figure>
     </div>
     <div class="show" aria-hidden="true">
       <figure class="win"><div class="bar"><i></i><i></i><i></i></div><img src="assets/hawsprint/home.webp" alt=""></figure>
@@ -392,13 +387,6 @@ footer a:hover{color:var(--ink)}
         <div><dt>Based in</dt><dd>Taguig City, Philippines</dd></div>
         <div><dt>Focus</dt><dd>UI/UX, front-end web &amp; mobile</dd></div>
       </dl>
-    </div>
-    <div class="mosaic">
-      <img src="assets/hawsprint/products.webp" class="ph2" alt="Haw's Print product grid" loading="lazy">
-      <img src="assets/babycare/clinics.webp" class="ph2" alt="BabyCare clinic map" loading="lazy">
-      <img src="assets/sag/blizzard.webp" alt="Step A Grass blizzard event" loading="lazy">
-      <img src="assets/pharmacy/login.webp" class="ph2" alt="Care About Us Pharmacy sign-in" loading="lazy">
-      <img src="assets/hawsprint/detail.webp" class="ph2" alt="Haw's Print product page" loading="lazy">
     </div>
   </div>
 </section>
