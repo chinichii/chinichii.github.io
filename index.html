@@ -11,18 +11,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FFF5E1; --surface:#FFFAEF; --sunk:#F7ECD4; --ink:#2C3A2E; --text:#3E513B; --mute:#556B4D; --line:#E6D7B9;
-  --accent:#556B4D; --accent-ink:#FFF5E1; --tint:#EFE2C6; --ok:#6F8464; --cta:#3E513B;
-  --shade:0 1px 2px rgba(44,58,46,.06),0 12px 32px -12px rgba(44,58,46,.22);
-  --navbg:rgba(255,245,225,.85); --bezel:#2C3A2E;
+  --bg:#F7F2EA; --surface:#FCF9F4; --sunk:#EFE6D6; --ink:#2F3322; --text:#4B5136; --mute:#666A52; --line:#E8DCC5;
+  --accent:#6B4426; --accent-ink:#F7F2EA; --tint:#E8DCC5; --ok:#8A8F73; --cta:#4B5136;
+  --shade:0 1px 2px rgba(47,51,34,.06),0 12px 32px -12px rgba(47,51,34,.2);
+  --navbg:rgba(247,242,234,.85); --bezel:#2F3322;
   --r-sm:8px; --r:14px; --r-lg:20px; --max:1200px;
   color-scheme:light;
 }
 [data-theme=dark]{
-  --bg:#1E2820; --surface:#2C3A2E; --sunk:#243026; --ink:#FFF5E1; --text:#EFE2C6; --mute:#CDBA93; --line:#3E513B;
-  --accent:#A3B18A; --accent-ink:#2C3A2E; --tint:#3E513B; --ok:#A3B18A; --cta:#556B4D;
+  --bg:#22251A; --surface:#2D3123; --sunk:#272A1E; --ink:#F7F2EA; --text:#E8DCC5; --mute:#CBB9A3; --line:#3E4330;
+  --accent:#CBB9A3; --accent-ink:#22251A; --tint:#3E4330; --ok:#8A8F73; --cta:#6B4426;
   --shade:0 1px 2px rgba(0,0,0,.3),0 16px 36px -14px rgba(0,0,0,.7);
-  --navbg:rgba(30,40,32,.85); --bezel:#141B15;
+  --navbg:rgba(34,37,26,.85); --bezel:#15170F;
   color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -163,15 +163,15 @@ section{padding:112px 0}
 .row .o{font-size:13px;font-weight:500;padding:4px 12px;border-radius:999px;background:var(--sunk);color:var(--mute);white-space:nowrap}
 
 /* contact */
-.contact-card{background:var(--cta);color:#FFF5E1;border-radius:28px;padding:72px 64px;display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:40px;align-items:end}
-.contact-card h2{color:#FFF5E1;font-size:clamp(30px,3.6vw,44px);line-height:1.12;font-weight:800;margin-top:12px}
-.contact-card p{margin-top:14px;color:rgba(255,245,225,.82);max-width:34em}
-.contact-card .eyebrow{color:#DAC8A3}
-.contact-card .btn-primary{background:#FFF5E1;color:#2C3A2E}
-.contact-card .btn-primary:hover{background:#2C3A2E;color:#FFF5E1}
-.contact-card .mail{display:block;margin-top:12px;font-size:14px;color:rgba(255,245,225,.82);text-align:center}
-.me{position:relative;justify-self:center;width:100%;max-width:380px}
-.me img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 22%;border-radius:50%;border:8px solid var(--surface);outline:2px solid var(--line);outline-offset:6px;box-shadow:var(--shade)}
+.contact-card{background:var(--cta);color:#F7F2EA;border-radius:28px;padding:72px 64px;display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:40px;align-items:end}
+.contact-card h2{color:#F7F2EA;font-size:clamp(30px,3.6vw,44px);line-height:1.12;font-weight:800;margin-top:12px}
+.contact-card p{margin-top:14px;color:rgba(247,242,234,.82);max-width:34em}
+.contact-card .eyebrow{color:#E8DCC5}
+.contact-card .btn-primary{background:#F7F2EA;color:#2F3322}
+.contact-card .btn-primary:hover{background:#2F3322;color:#F7F2EA}
+.contact-card .mail{display:block;margin-top:12px;font-size:14px;color:rgba(247,242,234,.82);text-align:center}
+.me{position:relative;justify-self:center;width:100%;max-width:300px}
+.me img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 22%;border-radius:50%}
 .me figcaption{position:absolute;left:50%;transform:translateX(-50%);bottom:2px;white-space:nowrap;border:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;box-shadow:var(--shade)}
 .me figcaption::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
 footer{padding:32px 0 48px;font-size:14px;color:var(--mute)}
@@ -191,7 +191,7 @@ footer a:hover{color:var(--ink)}
   .proj{padding:32px}
   .stage{padding:24px}
     .top nav{display:none}
-  .me{justify-self:center;max-width:280px;margin-top:8px}
+  .me{justify-self:center;max-width:220px;margin-top:8px}
 }
 @media (max-width:640px){
   .wrap{padding:0 20px}
